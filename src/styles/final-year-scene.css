@@ -1,0 +1,478 @@
+@property --h {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.fyp-stage {
+  position: relative;
+  margin: 0;
+  width: 100%;
+}
+.fyp-stage-inner {
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  container-type: size;
+  perspective: 1400px;
+  isolation: isolate;
+  border-radius: 28px;
+  border: 1px solid #ddb47a24;
+  background:
+    radial-gradient(ellipse at 50% 38%, #b9812f26, transparent 62%),
+    linear-gradient(180deg, #13110d, #0c0b09);
+  overflow: hidden;
+}
+.fyp-stage-glow {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(90deg, #ddb47a0b 1px, transparent 1px),
+    linear-gradient(#ddb47a0b 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(circle at 50% 45%, #000, transparent 72%);
+}
+.fyp-stage-floor {
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  bottom: 9%;
+  height: 12%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #ddb47a2e, transparent 70%);
+  filter: blur(6px);
+  animation: fyp-pulse 5s ease-in-out infinite;
+}
+.fyp-tilt {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.fyp-scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateZ(0) scale(0.9);
+  transform-style: preserve-3d;
+  pointer-events: none;
+  transition:
+    opacity 0.6s,
+    transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+[data-scene="idle"] .fyp-scene-idle,
+[data-scene="software"] .fyp-scene-software,
+[data-scene="documentation"] .fyp-scene-documentation,
+[data-scene="research"] .fyp-scene-research {
+  opacity: 1;
+  transform: none;
+}
+.fyp-scene-idle .orbital-stage {
+  inset: 6%;
+}
+.fyp-stage figcaption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--text-muted);
+  font: 500 11px var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.fyp-stage figcaption span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 4px #ddb47a1c;
+}
+
+/* ---------- Software: floating windows in isometric space ---------- */
+.sw-iso {
+  position: absolute;
+  inset: 26% 16% 8% 6%;
+  transform-style: preserve-3d;
+  transform: rotateX(56deg) rotateZ(-38deg);
+}
+.sw-pane {
+  --z: 0cqmin;
+  position: absolute;
+  width: 66%;
+  height: 44%;
+  padding: 3.4cqmin;
+  border: 1px solid #ddb47a55;
+  border-radius: 2.2cqmin;
+  background: linear-gradient(145deg, #1d1912ee, #0f0d0af2);
+  box-shadow: 0 0 5cqmin #c9903f22;
+  transform: translateZ(var(--z));
+  transform-style: preserve-3d;
+  animation: sw-float 6s ease-in-out infinite;
+}
+.sw-1 {
+  left: 0;
+  top: 52%;
+}
+.sw-2 {
+  --z: 13cqmin;
+  left: 17%;
+  top: 28%;
+  animation-delay: -2s;
+}
+.sw-3 {
+  --z: 26cqmin;
+  left: 34%;
+  top: 4%;
+  animation-delay: -4s;
+  border-color: #ddb47a99;
+}
+.sw-bar {
+  display: block;
+  width: 30%;
+  height: 1.6cqmin;
+  margin-bottom: 2.6cqmin;
+  border-radius: 9px;
+  background: var(--gold);
+  opacity: 0.85;
+}
+.sw-pane i {
+  display: block;
+  width: var(--w);
+  height: 1.5cqmin;
+  margin-bottom: 1.9cqmin;
+  border-radius: 9px;
+  background: #f1eee638;
+  transform-origin: left;
+  animation: sw-type 3.6s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+.sw-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.6cqmin;
+  margin-bottom: 2.4cqmin;
+}
+.sw-cards b {
+  height: 6cqmin;
+  border-radius: 1.2cqmin;
+  background: linear-gradient(160deg, #ddb47a55, #ddb47a14);
+}
+.sw-hero-block {
+  height: 8cqmin;
+  margin-bottom: 2.4cqmin;
+  border-radius: 1.4cqmin;
+  background: linear-gradient(120deg, #ddb47a66, #a7773d22);
+}
+.sw-cursor {
+  position: absolute;
+  right: 9%;
+  bottom: 10%;
+  width: 0.9cqmin;
+  height: 3.4cqmin;
+  background: var(--gold);
+  animation: fyp-blink 1s steps(2) infinite;
+}
+.sw-phone {
+  --z: 40cqmin;
+  position: absolute;
+  right: -2%;
+  top: 40%;
+  width: 14%;
+  height: 40%;
+  padding: 1.8cqmin;
+  border: 1px solid #ddb47acc;
+  border-radius: 2.6cqmin;
+  background: linear-gradient(160deg, #241e13, #0d0b08);
+  box-shadow: 0 0 6cqmin #e5a74d44;
+  transform: translateZ(var(--z));
+  animation: sw-float 5s ease-in-out infinite -1s;
+}
+.sw-phone span {
+  display: block;
+  width: 35%;
+  height: 0.8cqmin;
+  margin: 0 auto 2cqmin;
+  border-radius: 9px;
+  background: #ddb47a88;
+}
+.sw-phone i {
+  display: block;
+  height: 1.3cqmin;
+  margin-bottom: 1.6cqmin;
+  border-radius: 9px;
+  background: #f1eee633;
+}
+.sw-phone b {
+  display: block;
+  height: 5cqmin;
+  margin-top: 2cqmin;
+  border-radius: 1cqmin;
+  background: linear-gradient(160deg, #ddb47a77, #ddb47a18);
+}
+
+/* ---------- Documentation: fanned pages ---------- */
+.doc-fan {
+  position: absolute;
+  inset: 15% 10% 14% 8%;
+  transform-style: preserve-3d;
+  transform: rotateX(8deg) rotateY(-24deg);
+  animation: doc-sway 8s ease-in-out infinite;
+}
+.doc-page {
+  position: absolute;
+  left: calc(var(--i) * 10%);
+  top: calc(var(--i) * 2.5%);
+  width: 56%;
+  height: 92%;
+  padding: 5.5cqmin 5cqmin;
+  border: 1px solid #ddb47a44;
+  border-radius: 1.6cqmin;
+  background: linear-gradient(160deg, #211c13f5, #100e0bf5);
+  box-shadow: 0 3cqmin 7cqmin #0009;
+  transform: translateZ(calc(var(--i) * 7cqmin));
+  animation: doc-lift 6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -1.2s);
+}
+.doc-page:nth-child(4) {
+  border-color: #ddb47a99;
+  box-shadow:
+    0 3cqmin 7cqmin #0009,
+    0 0 6cqmin #c9903f33;
+}
+.doc-title {
+  display: block;
+  width: 52%;
+  height: 2.2cqmin;
+  margin-bottom: 4cqmin;
+  border-radius: 9px;
+  background: var(--gold);
+  opacity: 0.9;
+}
+.doc-page i {
+  display: block;
+  width: var(--w);
+  height: 1.4cqmin;
+  margin-bottom: 2.4cqmin;
+  border-radius: 9px;
+  background: #f1eee62e;
+}
+.doc-diagram {
+  display: flex;
+  align-items: center;
+  margin: 3cqmin 0 4cqmin;
+}
+.doc-diagram b {
+  width: 6cqmin;
+  height: 5cqmin;
+  border: 1px solid var(--gold);
+  border-radius: 1cqmin;
+  background: #ddb47a22;
+}
+.doc-diagram u {
+  flex: 1;
+  height: 1px;
+  background: #ddb47a88;
+}
+.doc-ribbon {
+  position: absolute;
+  right: 20%;
+  top: -2%;
+  width: 4.4cqmin;
+  height: 16cqmin;
+  background: linear-gradient(180deg, #f0cc92, #a7773d);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  transform: translateZ(26cqmin);
+  filter: drop-shadow(0 0 3cqmin #e5a74d55);
+}
+
+/* ---------- Research: 3D bars + lens ---------- */
+.rs-iso {
+  position: absolute;
+  inset: 21% 14% 12%;
+  transform-style: preserve-3d;
+  transform: rotateX(58deg) rotateZ(-32deg);
+}
+.rs-plate {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #ddb47a55;
+  border-radius: 2cqmin;
+  background:
+    linear-gradient(90deg, #ddb47a18 1px, transparent 1px) 0 0 / 10% 100%,
+    linear-gradient(#ddb47a18 1px, transparent 1px) 0 0 / 100% 20%,
+    linear-gradient(160deg, #1d1810, #0e0c09);
+  box-shadow: 0 0 8cqmin #c9903f22;
+}
+.rs-bar {
+  position: absolute;
+  left: var(--x);
+  top: 34%;
+  width: 8cqmin;
+  height: 8cqmin;
+  margin-left: -4cqmin;
+  transform-style: preserve-3d;
+  animation: rs-grow 4.6s ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+.rs-bar span {
+  position: absolute;
+}
+.rs-bar .f-top {
+  inset: 0;
+  background: linear-gradient(135deg, #f5d29a, #ddb47a);
+  transform: translateZ(var(--h));
+}
+.rs-bar .f-front {
+  left: 0;
+  top: 100%;
+  width: 100%;
+  height: var(--h);
+  background: linear-gradient(180deg, #b98743, #6f4a1d);
+  transform-origin: top;
+  transform: rotateX(90deg);
+}
+.rs-bar .f-side {
+  left: 100%;
+  top: 0;
+  width: var(--h);
+  height: 100%;
+  background: linear-gradient(90deg, #8a5f28, #4e3314);
+  transform-origin: left;
+  transform: rotateY(-90deg);
+}
+.rs-lens {
+  position: absolute;
+  left: 8%;
+  top: 22%;
+  width: 18cqmin;
+  height: 18cqmin;
+  transform-style: preserve-3d;
+  transform: translateZ(40cqmin) rotateZ(32deg) rotateX(-58deg);
+  animation: rs-scan 7s ease-in-out infinite;
+}
+.rs-lens span {
+  position: absolute;
+  inset: 0;
+  border: 0.9cqmin solid var(--gold);
+  border-radius: 50%;
+  background: radial-gradient(circle, #ddb47a22, transparent 70%);
+  box-shadow:
+    0 0 5cqmin #e5a74d55,
+    inset 0 0 3cqmin #e5a74d33;
+}
+.rs-lens span::after {
+  content: "";
+  position: absolute;
+  right: -9cqmin;
+  bottom: -4cqmin;
+  width: 11cqmin;
+  height: 1.8cqmin;
+  border-radius: 9px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  transform-origin: left;
+}
+.rs-node {
+  position: absolute;
+  width: 1.6cqmin;
+  height: 1.6cqmin;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 4cqmin #e5a74d;
+  animation: fyp-bob 4s ease-in-out infinite;
+}
+.rs-node.n1 {
+  left: 18%;
+  top: 22%;
+}
+.rs-node.n2 {
+  right: 16%;
+  top: 30%;
+  animation-delay: -1.3s;
+}
+.rs-node.n3 {
+  left: 70%;
+  top: 14%;
+  animation-delay: -2.4s;
+}
+
+@keyframes sw-float {
+  50% {
+    transform: translateZ(calc(var(--z) + 3.4cqmin));
+  }
+}
+@keyframes sw-type {
+  0%,
+  8% {
+    transform: scaleX(0.12);
+  }
+  40%,
+  85% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0.12);
+  }
+}
+@keyframes fyp-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes doc-sway {
+  50% {
+    transform: rotateX(10deg) rotateY(-10deg);
+  }
+}
+@keyframes doc-lift {
+  50% {
+    transform: translateZ(calc(var(--i) * 7cqmin + 3cqmin));
+  }
+}
+@keyframes rs-grow {
+  0%,
+  100% {
+    --h: calc(var(--max) * 0.42);
+  }
+  50% {
+    --h: var(--max);
+  }
+}
+@keyframes rs-scan {
+  0%,
+  100% {
+    left: 6%;
+    top: 40%;
+  }
+  50% {
+    left: 66%;
+    top: 14%;
+  }
+}
+@keyframes fyp-bob {
+  50% {
+    transform: translateY(-2.4cqmin);
+    opacity: 0.55;
+  }
+}
+@keyframes fyp-pulse {
+  50% {
+    opacity: 0.45;
+    transform: scaleX(0.86);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fyp-stage *,
+  .fyp-stage *::before,
+  .fyp-stage *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .rs-bar {
+    --h: var(--max);
+  }
+}
