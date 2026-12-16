@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     "/",
     "/products",
+    "/final-year-projects",
     ...products.map(({ slug }) => `/products/${slug}`),
   ].map((path) => ({ url: `${siteConfig.url}${path}` }));
 }

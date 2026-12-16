@@ -24,6 +24,16 @@ export default function PrivacyPage() {
         Please do not submit passwords, payment details or sensitive personal
         information.
       </p>
+      <h2>Final year project requests</h2>
+      <p>
+        The final year projects page asks for your name, WhatsApp number, email,
+        university, department, programme, project stage, optional deadline and
+        a project description. We do not ask for a matriculation number. These
+        details are emailed to Bagatata through the configured provider, with a
+        reference number, so the team can contact you. They are not yet stored
+        in a database, and no documents can be uploaded through the form.
+        Retention periods are awaiting review.
+      </p>
       <h2>Technical safeguards</h2>
       <p>
         The application does not keep a contact database or log message bodies.

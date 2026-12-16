@@ -24,9 +24,11 @@ function Navigation({ pathname }: { pathname: string }) {
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const current = pathname.startsWith("/products")
     ? "products"
-    : pathname === "/"
-      ? section
-      : undefined;
+    : pathname.startsWith("/final-year-projects")
+      ? "final-year"
+      : pathname === "/"
+        ? section
+        : undefined;
 
   useEffect(() => {
     const update = () => {
@@ -208,7 +210,13 @@ function Navigation({ pathname }: { pathname: string }) {
               <Link
                 href={item.href}
                 className="nav-link"
-                aria-current={current === item.section ? "location" : undefined}
+                aria-current={
+                  current === item.section
+                    ? item.section === "final-year"
+                      ? "page"
+                      : "location"
+                    : undefined
+                }
                 key={item.label}
                 onClick={closeProducts}
               >
@@ -334,7 +342,13 @@ function Navigation({ pathname }: { pathname: string }) {
                 key={item.label}
                 href={item.href}
                 className="mobile-main-link"
-                aria-current={current === item.section ? "location" : undefined}
+                aria-current={
+                  current === item.section
+                    ? item.section === "final-year"
+                      ? "page"
+                      : "location"
+                    : undefined
+                }
                 onClick={closeMobile}
               >
                 <span>

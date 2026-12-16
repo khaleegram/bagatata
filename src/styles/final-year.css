@@ -1,0 +1,113 @@
+.fyp-section {
+  padding-bottom: 70px;
+}
+.fyp-h2 {
+  margin: 40px 0 20px;
+  font: 700 clamp(26px, 3vw, 36px) var(--font-display);
+  letter-spacing: -0.02em;
+}
+.fyp-steps,
+.fyp-service-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fyp-steps li,
+.fyp-service-list li {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--bg-raised);
+}
+.fyp-steps span {
+  color: var(--gold);
+  font: 500 13px var(--font-mono);
+}
+.fyp-steps h3,
+.fyp-service-list h3 {
+  margin: 10px 0 8px;
+  font: 700 19px var(--font-display);
+}
+.fyp-steps p,
+.fyp-service-list p,
+.fyp-note {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.7;
+}
+.fyp-note {
+  max-width: 640px;
+  margin-bottom: 24px;
+}
+.fyp-form,
+.fyp-success {
+  max-width: 860px;
+  border-radius: 24px;
+  color: var(--text-on-light);
+}
+.fyp-services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 8px;
+}
+.fyp-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 8px;
+}
+.fyp-services small {
+  display: block;
+  margin-top: 4px;
+  color: var(--text-secondary-on-light);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.fyp-form .form-field label small {
+  color: var(--text-secondary-on-light);
+  font-size: 11px;
+  font-weight: 400;
+}
+.fyp-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 22px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.fyp-consent input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: #343b30;
+}
+.fyp-consent a {
+  text-decoration: underline;
+}
+.fyp-success {
+  padding: 40px;
+  background: #fcfbf7;
+}
+.fyp-success h2 {
+  margin: 8px 0 14px;
+  font: 700 30px var(--font-display);
+}
+.fyp-ref {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #ece9dd;
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .fyp-form,
+  .fyp-success {
+    padding: 24px 18px;
+  }
+}
