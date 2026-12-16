@@ -2,8 +2,8 @@ export const fypServices = [
   {
     id: "software",
     title: "Software Development",
-    summary: "Web, mobile, AI and other software systems for your project.",
-    detailLabel: "What are you trying to build?",
+    summary: "Web, mobile, AI and other software systems.",
+    detailLabel: "What do you want to build?",
     options: [
       "Web application",
       "Mobile application",
@@ -14,8 +14,8 @@ export const fypServices = [
   {
     id: "documentation",
     title: "Project Documentation",
-    summary: "Academic and technical documentation for your project.",
-    detailLabel: "What kind of documentation do you need?",
+    summary: "Academic and technical write-ups for your project.",
+    detailLabel: "What do you need documented?",
     options: [
       "System design and technical documentation",
       "Report structure, formatting and referencing",
@@ -26,8 +26,8 @@ export const fypServices = [
   {
     id: "research",
     title: "Research Projects",
-    summary: "Research guidance, methodology and analysis support.",
-    detailLabel: "Where do you need research support?",
+    summary: "Guidance on topic, methodology and analysis.",
+    detailLabel: "Where do you need support?",
     options: [
       "Topic and scope refinement",
       "Methodology and data collection",
@@ -51,27 +51,25 @@ export const fypCopy = {
   heading: "Your final year project.",
   emphasis: "Our expertise.",
   intro:
-    "Professional software development, project documentation and research support for students. Tell us about your project and we’ll review it and get back to you.",
+    "Software development, documentation and research support for students, from the first idea to the final submission.",
+  stepsHeading: "What happens next",
   steps: [
-    ["Choose a service", "Pick the kind of support your project needs."],
+    ["Pick a service", "Choose the kind of help your project needs."],
+    ["Tell us about it", "The form only asks what’s relevant to that service."],
     [
-      "Send your request",
-      "A short form that adapts to the service you choose.",
-    ],
-    [
-      "We review it",
-      "Bagatata reads your request and contacts you to discuss the project.",
+      "We get in touch",
+      "We review your request and reach out to talk it through.",
     ],
     [
       "Agree the scope",
-      "You receive a clear scope and quotation before any work begins. This form never asks for payment.",
+      "You receive a clear scope and quote before any work starts.",
     ],
   ],
-  integrity:
-    "We support your project; you remain responsible for following your institution’s academic integrity rules.",
-  disclosure:
-    "We use these details only to respond to your request. We ask for no matriculation number and no payment details.",
-  unavailable:
-    "Online project requests are not open yet. Please check back soon.",
+  note: "Our support is there to help you do well. Your institution’s academic integrity rules still apply.",
+  formHeading: "Start your request",
+  unavailable: "Project requests aren’t open just yet. Please check back soon.",
   errorMessage: "We couldn’t send your request. Please try again.",
+  successHeading: "Request received.",
+  successBody:
+    "We’ll contact you on the WhatsApp number or email you gave us. Keep your reference handy in case you need to follow up.",
 } as const;

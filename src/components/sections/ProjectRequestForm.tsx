@@ -62,47 +62,49 @@ export function ProjectRequestForm({ configured }: { configured: boolean }) {
 
   if (status === "sent")
     return (
-      <div className="fyp-success contact-form" id="request">
-        <p className="mono">Request received</p>
+      <div className="fyp-card fyp-success" id="request">
+        <span className="fyp-tick" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="m5 12 4 4L19 6" />
+          </svg>
+        </span>
         <h2 ref={successHeading} tabIndex={-1}>
-          Thank you. We’ll be in touch.
+          {fypCopy.successHeading}
         </h2>
-        <p>
-          Your reference number is{" "}
-          <strong className="fyp-ref">{reference}</strong>. Please keep it and
-          quote it when you contact us. We’ll reach you on the WhatsApp number
-          or email you provided.
-        </p>
+        <p>{fypCopy.successBody}</p>
+        <p className="fyp-ref-label">Your reference</p>
+        <p className="fyp-ref">{reference}</p>
         <button
           type="button"
-          className="contact-another"
+          className="fyp-again"
           onClick={() => setStatus("idle")}
         >
-          Send another request <Arrow diagonal={false} />
+          Send another request
         </button>
       </div>
     );
 
   return (
     <form
-      className="contact-form fyp-form"
+      className="fyp-card fyp-form"
       id="request"
       onSubmit={submit}
       aria-label="Final year project request"
     >
+      <h2 className="fyp-form-title">{fypCopy.formHeading}</h2>
       {!configured && (
-        <div className="contact-availability" id="fyp-availability">
-          <p>{fypCopy.unavailable}</p>
-        </div>
+        <p className="fyp-unavailable" role="note">
+          {fypCopy.unavailable}
+        </p>
       )}
       <fieldset disabled={!configured || status === "sending"}>
-        <fieldset className="project-type-options">
+        <fieldset className="fyp-group">
           <legend>
-            1. Which service do you need? <span>Required</span>
+            <b>1</b>Choose a service
           </legend>
-          <div className="fyp-services">
+          <div className="fyp-rows">
             {fypServices.map((item) => (
-              <label className="project-type-choice" key={item.id}>
+              <label className="fyp-row" key={item.id}>
                 <input
                   type="radio"
                   name="service"
@@ -111,11 +113,9 @@ export function ProjectRequestForm({ configured }: { configured: boolean }) {
                   checked={service === item.id}
                   onChange={() => setService(item.id)}
                 />
-                <span>
-                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="m4 8 3 3 5-6" />
-                  </svg>
-                  <b>{item.title}</b>
+                <span className="fyp-radio" aria-hidden="true" />
+                <span className="fyp-row-text">
+                  <strong>{item.title}</strong>
                   <small>{item.summary}</small>
                 </span>
               </label>
@@ -125,104 +125,91 @@ export function ProjectRequestForm({ configured }: { configured: boolean }) {
 
         {selected && (
           <>
-            <fieldset className="project-type-options">
+            <fieldset className="fyp-group">
               <legend>
-                2. {selected.detailLabel} <span>Required</span>
+                <b>2</b>
+                {selected.detailLabel}
               </legend>
-              <div className="fyp-options" key={selected.id}>
+              <div className="fyp-chips" key={selected.id}>
                 {selected.options.map((option) => (
-                  <label className="project-type-choice" key={option}>
-                    <input
-                      type="radio"
-                      name="serviceDetail"
-                      value={option}
-                      required
-                    />
-                    <span>
-                      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                        <path d="m4 8 3 3 5-6" />
-                      </svg>
-                      {option}
-                    </span>
-                  </label>
+                  <Chip name="serviceDetail" value={option} key={option} />
                 ))}
               </div>
             </fieldset>
 
-            <fieldset className="project-type-options">
+            <fieldset className="fyp-group">
               <legend>
-                3. What stage is your project at? <span>Required</span>
+                <b>3</b>Where are you with the project?
               </legend>
-              <div className="fyp-options">
+              <div className="fyp-chips">
                 {fypStages.map((stage) => (
-                  <label className="project-type-choice" key={stage}>
-                    <input type="radio" name="stage" value={stage} required />
-                    <span>
-                      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                        <path d="m4 8 3 3 5-6" />
-                      </svg>
-                      {stage}
-                    </span>
-                  </label>
+                  <Chip name="stage" value={stage} key={stage} />
                 ))}
               </div>
             </fieldset>
 
-            <div className="form-two-columns">
-              <Field
-                id="name"
-                label="Full name"
-                autoComplete="name"
-                max={100}
-              />
-              <Field
-                id="whatsapp"
-                label="WhatsApp number"
-                type="tel"
-                autoComplete="tel"
-                max={20}
-                placeholder="+234…"
-              />
-            </div>
-            <div className="form-two-columns">
-              <Field
-                id="email"
-                label="Email address"
-                type="email"
-                autoComplete="email"
-                max={254}
-              />
-              <Field id="university" label="University" max={150} />
-            </div>
-            <div className="form-two-columns">
-              <Field id="department" label="Department" max={150} />
-              <Field id="programme" label="Programme" max={150} />
-            </div>
-            <div className="form-field">
-              <label htmlFor="deadline">
-                Project deadline <small>Optional</small>
-              </label>
-              <input id="deadline" name="deadline" type="date" min={today} />
-            </div>
-            <div className="form-field">
-              <label htmlFor="description">
-                Briefly describe your project <span>*</span>
-              </label>
-              <textarea
-                id="description"
-                name="description"
-                required
-                minLength={20}
-                maxLength={3000}
-                rows={5}
-                aria-describedby="description-hint"
-              />
-              <p className="form-hint" id="description-hint">
-                Your topic, what it should do or cover, and anything your
-                supervisor has asked for. At least 20 characters. Please don’t
-                include passwords or payment details.
-              </p>
-            </div>
+            <fieldset className="fyp-group">
+              <legend>
+                <b>4</b>Your details
+              </legend>
+              <div className="fyp-grid">
+                <Field
+                  id="name"
+                  label="Full name"
+                  autoComplete="name"
+                  max={100}
+                />
+                <Field
+                  id="whatsapp"
+                  label="WhatsApp number"
+                  type="tel"
+                  autoComplete="tel"
+                  max={20}
+                  placeholder="+234 800 000 0000"
+                />
+                <Field
+                  id="email"
+                  label="Email address"
+                  type="email"
+                  autoComplete="email"
+                  max={254}
+                />
+                <Field id="university" label="University" max={150} />
+                <Field id="department" label="Department" max={150} />
+                <Field id="programme" label="Programme" max={150} />
+              </div>
+              <div className="form-field fyp-deadline">
+                <label htmlFor="deadline">
+                  Project deadline <small>Optional</small>
+                </label>
+                <input id="deadline" name="deadline" type="date" min={today} />
+              </div>
+            </fieldset>
+
+            <fieldset className="fyp-group">
+              <legend>
+                <b>5</b>About your project
+              </legend>
+              <div className="form-field">
+                <label htmlFor="description">
+                  Describe it briefly <span>*</span>
+                </label>
+                <textarea
+                  id="description"
+                  name="description"
+                  required
+                  minLength={20}
+                  maxLength={3000}
+                  rows={5}
+                  aria-describedby="description-hint"
+                />
+                <p className="form-hint" id="description-hint">
+                  Your topic, what it should do or cover, and any requirements
+                  from your supervisor.
+                </p>
+              </div>
+            </fieldset>
+
             <div className="honeypot" aria-hidden="true">
               <label htmlFor="website">Leave this empty</label>
               <input
@@ -235,27 +222,23 @@ export function ProjectRequestForm({ configured }: { configured: boolean }) {
             <label className="fyp-consent">
               <input type="checkbox" name="consent" required />
               <span>
-                I have read the <Link href="/privacy">privacy notice</Link> and
-                agree that Bagatata may use these details to respond to my
-                request.
+                I’m happy for Bagatata to contact me about this request.{" "}
+                <Link href="/privacy">Privacy notice</Link>
               </span>
             </label>
-            <div className="form-submit-row">
-              <button
-                type="submit"
-                className="button button-gold contact-submit"
-                disabled={!configured || status === "sending"}
-              >
-                {status === "sending" ? "Sending…" : "Send project request"}
-                <span>
-                  <Arrow />
-                </span>
-              </button>
-            </div>
+            <button
+              type="submit"
+              className="button button-gold fyp-submit"
+              disabled={!configured || status === "sending"}
+            >
+              {status === "sending" ? "Sending…" : "Send request"}
+              <span>
+                <Arrow />
+              </span>
+            </button>
           </>
         )}
       </fieldset>
-      <p className="form-disclosure">{fypCopy.disclosure}</p>
       <p
         className={`form-status ${status}`}
         role="status"
@@ -265,6 +248,15 @@ export function ProjectRequestForm({ configured }: { configured: boolean }) {
         {message}
       </p>
     </form>
+  );
+}
+
+function Chip({ name, value }: { name: string; value: string }) {
+  return (
+    <label className="fyp-chip">
+      <input type="radio" name={name} value={value} required />
+      <span>{value}</span>
+    </label>
   );
 }
 

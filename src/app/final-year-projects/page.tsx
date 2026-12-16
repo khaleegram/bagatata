@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ProjectRequestForm } from "@/components/sections/ProjectRequestForm";
-import { fypCopy, fypServices } from "@/content/final-year";
+import { fypCopy } from "@/content/final-year";
 import { contactIsConfigured } from "@/lib/contact";
 import { siteConfig } from "@/lib/site-config";
 import "@/styles/final-year.css";
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function FinalYearProjectsPage() {
   return (
     <>
-      <div className="container page-intro">
+      <div className="container page-intro fyp-hero">
         <span className="eyebrow">{fypCopy.eyebrow}</span>
         <h1>
           {fypCopy.heading}
@@ -26,36 +26,21 @@ export default function FinalYearProjectsPage() {
         </h1>
         <p>{fypCopy.intro}</p>
       </div>
-      <section className="container fyp-section" aria-labelledby="fyp-how">
-        <h2 id="fyp-how" className="fyp-h2">
-          How it works
-        </h2>
-        <ol className="fyp-steps">
-          {fypCopy.steps.map(([title, text], index) => (
-            <li key={title}>
-              <span aria-hidden="true">0{index + 1}</span>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </li>
-          ))}
-        </ol>
-        <h2 className="fyp-h2">Services</h2>
-        <ul className="fyp-service-list">
-          {fypServices.map((item) => (
-            <li key={item.id}>
-              <h3>{item.title}</h3>
-              <p>{item.summary}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <section className="container fyp-section" aria-labelledby="fyp-start">
-        <h2 id="fyp-start" className="fyp-h2">
-          Start a project request
-        </h2>
-        <p className="fyp-note">{fypCopy.integrity}</p>
+      <div className="container fyp-layout">
+        <aside className="fyp-aside" aria-labelledby="fyp-next">
+          <h2 id="fyp-next">{fypCopy.stepsHeading}</h2>
+          <ol>
+            {fypCopy.steps.map(([title, text]) => (
+              <li key={title}>
+                <strong>{title}</strong>
+                <span>{text}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="fyp-note">{fypCopy.note}</p>
+        </aside>
         <ProjectRequestForm configured={contactIsConfigured()} />
-      </section>
+      </div>
     </>
   );
 }
