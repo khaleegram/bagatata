@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["localhost", "127.0.0.1"],
   devIndicators: false,
   poweredByHeader: false,
+  serverExternalPackages: ["pg", "@electric-sql/pglite"],
   async headers() {
     return [
       {

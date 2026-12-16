@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 
 test("final year form adapts to the selected service", async ({ page }) => {
   await page.goto("/final-year-projects");
+  await expect(page.locator("#site-splash")).toHaveCount(0, { timeout: 20000 });
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "final year project",
   );
@@ -22,6 +23,7 @@ test("final year page has no horizontal overflow at 320px", async ({
 }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto("/final-year-projects");
+  await expect(page.locator("#site-splash")).toHaveCount(0, { timeout: 20000 });
   await page
     .locator("label.fyp-row", { hasText: "Project Documentation" })
     .click();

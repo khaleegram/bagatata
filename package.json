@@ -12,17 +12,21 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "playwright test",
-    "format": "prettier --write src tests *.ts *.mjs package.json tsconfig.json"
+    "format": "prettier --write src tests *.ts *.mjs package.json tsconfig.json",
+    "test:db": "DATABASE_URL=pglite://memory ADMIN_PASSWORD=local-test-password-123 playwright test"
   },
   "dependencies": {
     "next": "16.4.5",
+    "pg": "^8.23.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
     "@playwright/test": "^1.58.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^22.0.0",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "eslint": "^9.39.0",

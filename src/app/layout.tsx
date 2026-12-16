@@ -43,7 +43,10 @@ export const viewport: Viewport = { themeColor: "#0c0c0b" };
 const splashFallbackScript = [
   "window.setTimeout(function(){",
   'var s=document.getElementById("site-splash");',
-  "if(s)s.remove();",
+  // Hide, don't remove: React owns this node, and deleting it before hydration
+  // (slow connections) crashes the page. Dropping the id also releases the
+  // scroll lock that keys off #site-splash.
+  'if(s){s.style.display="none";s.removeAttribute("id");}',
   "},6000);",
 ].join("");
 

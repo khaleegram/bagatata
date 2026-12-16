@@ -29,14 +29,16 @@ export default function PrivacyPage() {
         The final year projects page asks for your name, WhatsApp number, email,
         university, department, programme, project stage, optional deadline and
         a project description. We do not ask for a matriculation number. These
-        details are emailed to Bagatata through the configured provider, with a
-        reference number, so the team can contact you. They are not yet stored
-        in a database, and no documents can be uploaded through the form.
-        Retention periods are awaiting review.
+        details are saved in Bagatata’s database with a reference number so the
+        team can review your request and contact you, and may also be emailed to
+        Bagatata through the configured provider. Only authorised Bagatata staff
+        can open them, through a password-protected admin area. No documents can
+        be uploaded through the form. You can ask for your request to be
+        deleted. Retention periods are awaiting review.
       </p>
       <h2>Technical safeguards</h2>
       <p>
-        The application does not keep a contact database or log message bodies.
+        The general contact form does not keep a database or log message bodies.
         It temporarily keeps hashed identifiers in server memory to limit
         repeated submissions. Hosting and email providers may process technical
         request information and delivery records.

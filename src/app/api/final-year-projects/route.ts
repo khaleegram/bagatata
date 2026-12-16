@@ -1,6 +1,9 @@
 import { allowInquiry, contactIsConfigured } from "@/lib/contact";
+import { dbIsConfigured } from "@/lib/db";
+import { saveEnquiry } from "@/lib/enquiries";
 import {
   deliverProjectRequest,
+  fypIsConfigured,
   newReference,
   validateProjectRequest,
 } from "@/lib/final-year";
@@ -14,7 +17,7 @@ export async function POST(request: Request) {
       { error: "Please send your request from this website." },
       { status: 403 },
     );
-  if (!contactIsConfigured())
+  if (!fypIsConfigured())
     return Response.json(
       { error: "Online project requests are not available yet." },
       { status: 503 },
@@ -61,8 +64,19 @@ export async function POST(request: Request) {
         { error: "Too many requests. Please try again in ten minutes." },
         { status: 429, headers: { "Retry-After": "600" } },
       );
-    const reference = newReference();
-    await deliverProjectRequest(data, reference);
+    // The database is the record when configured; email is then a best-effort
+    // notification. Without a database, email delivery is the record.
+    const reference = dbIsConfigured()
+      ? await saveEnquiry(data)
+      : newReference();
+    if (contactIsConfigured()) {
+      try {
+        await deliverProjectRequest(data, reference);
+      } catch (notifyError) {
+        if (!dbIsConfigured()) throw notifyError;
+        console.error("Enquiry saved but the email notification failed.");
+      }
+    }
     return Response.json({ sent: true, reference });
   } catch (error) {
     return Response.json(

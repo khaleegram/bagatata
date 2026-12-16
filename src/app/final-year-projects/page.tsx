@@ -3,7 +3,7 @@ import { ProjectRequestForm } from "@/components/sections/ProjectRequestForm";
 import { Arrow } from "@/components/ui/Arrow";
 import { FypScene } from "@/components/sections/FypScene";
 import { fypCopy, fypServices } from "@/content/final-year";
-import { contactIsConfigured } from "@/lib/contact";
+import { fypIsConfigured } from "@/lib/final-year";
 import { siteConfig } from "@/lib/site-config";
 import "@/styles/final-year.css";
 
@@ -46,7 +46,7 @@ export default function FinalYearProjectsPage() {
           <FypScene scene="idle" cycling className="fyp-hero-stage" />
         </div>
       </section>
-      <ProjectRequestForm configured={contactIsConfigured()} />
+      <ProjectRequestForm configured={fypIsConfigured()} />
     </>
   );
 }

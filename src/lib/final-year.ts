@@ -1,6 +1,8 @@
 import "server-only";
 import { randomInt } from "node:crypto";
 import { fypServices, fypStages } from "@/content/final-year";
+import { contactIsConfigured } from "@/lib/contact";
+import { dbIsConfigured } from "@/lib/db";
 
 export interface ProjectRequest {
   name: string;
@@ -14,6 +16,11 @@ export interface ProjectRequest {
   service: string;
   serviceDetail: string;
   description: string;
+}
+
+/** Requests need a database (saved) and/or email delivery to be accepted. */
+export function fypIsConfigured() {
+  return dbIsConfigured() || contactIsConfigured();
 }
 
 export function newReference(now = new Date()) {
