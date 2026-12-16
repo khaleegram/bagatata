@@ -133,7 +133,7 @@
   align-items: center;
   gap: 10px;
   color: var(--text-secondary);
-  font: 11px/1.5 var(--font-mono);
+  font: 12.5px/1.5 var(--font-mono);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -145,7 +145,7 @@
 }
 .product-card-index {
   color: var(--text-muted);
-  font: 11px var(--font-mono);
+  font: 12.5px var(--font-mono);
   white-space: nowrap;
 }
 .product-art-stage {
@@ -194,7 +194,7 @@
   border-radius: 100px;
   background: #131411e8;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: 12.5px;
   line-height: 1.5;
   letter-spacing: 0.035em;
   backdrop-filter: blur(10px);
@@ -239,7 +239,7 @@
   border-radius: 7px;
   background: #ffffff03;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: 12.5px;
   line-height: 1.5;
 }
 .product-card-cta {
@@ -325,12 +325,12 @@
   color: var(--text-secondary-on-light);
 }
 .portfolio-footnote > .mono {
-  font-size: 11px;
+  font-size: 12.5px;
   letter-spacing: 0.055em;
 }
 .portfolio-footnote > p {
   margin: 0;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.7;
 }
 @media (hover: hover) {
@@ -408,10 +408,10 @@
   }
   .product-category {
     gap: 8px;
-    font-size: 11px;
+    font-size: 12.5px;
   }
   .product-card-index {
-    font-size: 11px;
+    font-size: 12.5px;
   }
   .product-card-wide .product-card-top {
     padding: 26px 26px 0;
@@ -459,7 +459,7 @@
   }
   .product-category,
   .product-card-index {
-    font-size: 11px;
+    font-size: 12.5px;
   }
   .product-category {
     gap: 8px;

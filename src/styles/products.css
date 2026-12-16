@@ -3,7 +3,7 @@
   z-index: 3;
   left: 26px;
   bottom: 16px;
-  font: 11px var(--font-mono);
+  font: 12.5px var(--font-mono);
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--text-secondary);
@@ -234,7 +234,7 @@
   font: 6px var(--font-mono);
 }
 .ticket-top > strong {
-  font: 600 10px var(--font-display);
+  font: 600 12px var(--font-display);
   letter-spacing: -0.04em;
 }
 .ticket-top > strong span {
@@ -273,7 +273,7 @@
   transform: rotate(-6deg);
 }
 .ticket-graphic > strong > span {
-  font-size: 12px;
+  font-size: 13px;
   color: #d5b77b;
   letter-spacing: -0.03em;
 }
@@ -406,7 +406,7 @@
   border-bottom: 1px solid #d9d2c3;
 }
 .phone-chat-header > span {
-  font-size: 10px;
+  font-size: 12px;
 }
 .seller-avatar {
   width: 22px;
@@ -682,7 +682,7 @@
 .back-link {
   display: inline-flex;
   align-items: center;
-  font-size: 12px;
+  font-size: 13px;
   min-height: 44px;
   color: var(--text-secondary);
 }
@@ -772,7 +772,7 @@
   padding: 14px 22px;
 }
 .product-detail-visual .scoreboard-row > div > strong {
-  font-size: 10px;
+  font-size: 12px;
 }
 .product-detail.eventticketsng .product-detail-visual {
   background: #14161b;
@@ -982,7 +982,7 @@
     left: 23px;
     right: auto;
     bottom: 10px;
-    font-size: 11px;
+    font-size: 12.5px;
   }
   .event-ticket {
     width: 205px;
@@ -1000,7 +1000,7 @@
     top: 20px;
   }
   .ticket-graphic > strong > span {
-    font-size: 10px;
+    font-size: 12px;
   }
   .ticket-top > strong {
     font-size: 8px;
@@ -1104,7 +1104,7 @@
     font-size: 24px;
   }
   .product-detail-visual .scoreboard-top {
-    font-size: 11px;
+    font-size: 12.5px;
   }
   .product-detail-body {
     grid-template-columns: 1fr;
@@ -1118,10 +1118,10 @@
     font-size: 14px;
   }
   .product-detail-body .eyebrow {
-    font-size: 11px;
+    font-size: 12.5px;
   }
   .product-detail-visual .illustration-caption {
-    font-size: 11px;
+    font-size: 12.5px;
     left: 15px;
   }
   .other-products > div {

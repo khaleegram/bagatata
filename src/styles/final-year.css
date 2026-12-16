@@ -49,7 +49,7 @@
   border-radius: 100px;
   background: #ddb47a08;
   color: var(--text-secondary);
-  font: 500 11px var(--font-mono);
+  font: 500 12.5px var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -236,7 +236,7 @@
   border-radius: 50%;
   background: var(--gold);
   color: #1c170f;
-  font: 600 12px var(--font-mono);
+  font: 600 13px var(--font-mono);
 }
 
 /* Service rows */
@@ -384,7 +384,7 @@
 }
 .fyp-form .form-field label small {
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 400;
 }
 .fyp-form .form-field input,
@@ -415,7 +415,7 @@
 }
 .fyp-form .form-hint {
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 13px;
 }
 .fyp-consent {
   display: flex;
@@ -484,7 +484,7 @@
 .fyp-success .fyp-ref-label {
   margin-top: 28px;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }

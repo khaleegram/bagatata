@@ -74,7 +74,6 @@ body {
   font-family: var(--font-body);
   font-optical-sizing: auto;
   font-feature-settings: "ss01", "cv11";
-  -webkit-font-smoothing: antialiased;
 }
 ::selection {
   background: var(--gold);
@@ -131,7 +130,7 @@ main:focus {
 .section-label {
   font-family: var(--font-mono);
   font-weight: 400;
-  font-size: 11px;
+  font-size: 12.5px;
   line-height: 1.6;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -154,7 +153,7 @@ main:focus {
   min-height: 56px;
   padding: 17px 22px;
   border: 1px solid transparent;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   transition:
     background 0.2s,
@@ -189,7 +188,7 @@ main:focus {
   gap: 24px;
   padding: 9px 0;
   border-bottom: 1px solid currentColor;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
 }
 .text-link .arrow-icon {
@@ -212,7 +211,7 @@ main:focus {
   margin-right: 10px;
 }
 .section-label-aside {
-  font-size: 11px;
+  font-size: 12.5px;
   letter-spacing: 0.07em;
   text-align: right;
 }
@@ -327,7 +326,7 @@ main:focus {
     width: calc(100% - 40px);
   }
   .section-label {
-    font-size: 11px;
+    font-size: 12.5px;
     gap: 12px;
   }
   .section-label-aside {

@@ -105,7 +105,7 @@
   flex-wrap: wrap;
   gap: 7px 14px;
   margin: 0;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.6;
 }
 .footer-location dt {
@@ -120,7 +120,7 @@
 .footer-links > h3 {
   margin: 3px 0 18px;
   color: var(--text-muted);
-  font: 400 11px/1.6 var(--font-mono);
+  font: 400 12.5px/1.6 var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -172,7 +172,7 @@
   padding-top: 22px;
   border-top: 1px solid var(--line);
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.7;
 }
 .footer-legal {
@@ -294,7 +294,7 @@
   }
   .footer-links > h3 {
     margin-bottom: 12px;
-    font-size: 11px;
+    font-size: 12.5px;
     letter-spacing: 0.06em;
   }
   .footer-links a {
@@ -305,7 +305,7 @@
     flex-direction: column;
     gap: 15px;
     padding-top: 23px;
-    font-size: 11px;
+    font-size: 12.5px;
   }
   .footer-utilities {
     justify-content: space-between;
@@ -322,7 +322,7 @@
   }
   .footer-products a {
     gap: 9px;
-    font-size: 12px;
+    font-size: 13px;
   }
   .footer-products .arrow-icon {
     width: 12px;

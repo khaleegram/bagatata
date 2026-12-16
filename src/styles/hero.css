@@ -41,7 +41,7 @@
   border-radius: 100px;
   background: #ddb47a05;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: 12.5px;
   letter-spacing: 0.08em;
 }
 .hero-status-dot {
@@ -87,7 +87,7 @@
   border: 1px solid #e3bd8a;
   border-radius: 100px;
   color: var(--text-on-light);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   box-shadow: inset 0 1px #fff4;
   white-space: nowrap;
@@ -123,7 +123,7 @@
   border: 1px solid #f1eee62b;
   border-radius: 100px;
   color: var(--paper);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   white-space: nowrap;
   transition:
@@ -194,7 +194,7 @@
 .orbital-caption .mono {
   display: block;
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.08em;
 }
 .orbital-caption strong {
@@ -225,7 +225,7 @@
   align-items: center;
   gap: 9px;
   color: var(--text-muted);
-  font: 11px var(--font-mono);
+  font: 12.5px var(--font-mono);
   letter-spacing: 0.035em;
 }
 .orbital-signature > span {
@@ -243,7 +243,7 @@
   border-radius: 100px;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 13px;
   transition:
     color 0.2s,
     background 0.2s;
@@ -274,7 +274,7 @@
   align-items: center;
   gap: 10px;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 13px;
 }
 .origin-symbol {
   display: grid;
@@ -300,7 +300,7 @@
 }
 .hero-bottom-note {
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 13px;
 }
 .hero-scroll {
   display: inline-flex;
@@ -308,7 +308,7 @@
   gap: 15px;
   justify-self: end;
   color: var(--paper);
-  font-size: 12px;
+  font-size: 13px;
 }
 .hero-scroll-icon {
   display: grid;
@@ -376,7 +376,7 @@
   }
   .hero-actions > .button {
     gap: 15px;
-    font-size: 12px;
+    font-size: 13px;
     padding-left: 19px;
   }
   .hero-action-icon {
@@ -386,7 +386,7 @@
   .hero-secondary {
     gap: 14px;
     padding-inline: 18px;
-    font-size: 12px;
+    font-size: 13px;
   }
   .orbital-caption {
     padding: 12px;
@@ -396,7 +396,7 @@
     font-size: 14px;
   }
   .orbital-signature {
-    font-size: 11px;
+    font-size: 12.5px;
   }
 }
 @media (max-width: 999px) {
@@ -411,7 +411,7 @@
     font-size: 7.3vw;
   }
   .hero-eyebrow {
-    font-size: 11px;
+    font-size: 12.5px;
     padding: 8px 11px;
     letter-spacing: 0.045em;
   }
@@ -428,7 +428,7 @@
   .hero-actions > .button {
     gap: 12px;
     padding-left: 16px;
-    font-size: 11px;
+    font-size: 12.5px;
     min-height: 53px;
   }
   .hero-action-icon {
@@ -442,7 +442,7 @@
     min-height: 53px;
     padding-inline: 15px;
     gap: 10px;
-    font-size: 11px;
+    font-size: 12.5px;
   }
   .hero-secondary > .arrow-icon {
     width: 13px;
@@ -468,7 +468,7 @@
     font-size: 13px;
   }
   .orbital-caption .mono {
-    font-size: 10px;
+    font-size: 12px;
   }
   .caption-top {
     right: -3px;
@@ -485,10 +485,10 @@
     justify-content: flex-end;
   }
   .hero-bottom-note {
-    font-size: 12px;
+    font-size: 13px;
   }
   .hero-origin {
-    font-size: 12px;
+    font-size: 13px;
   }
   .origin-divider {
     margin-inline: 6px;
@@ -508,7 +508,7 @@
     padding: 0;
   }
   .hero-eyebrow {
-    font-size: 11px;
+    font-size: 12.5px;
     letter-spacing: 0.045em;
     padding: 8px 12px;
   }
@@ -531,7 +531,7 @@
     max-width: 440px;
   }
   .hero-actions > .button {
-    font-size: 11px;
+    font-size: 12.5px;
     padding: 6px 6px 6px 17px;
     min-height: 54px;
     gap: 10px;
@@ -542,7 +542,7 @@
   }
   .hero-secondary {
     min-height: 54px;
-    font-size: 11px;
+    font-size: 12.5px;
     gap: 10px;
     padding-inline: 15px;
   }
@@ -550,7 +550,7 @@
     width: 14px;
   }
   .hero-project-note {
-    font-size: 12px;
+    font-size: 13px;
     margin-top: 20px;
   }
   .hero-visual {
@@ -574,7 +574,7 @@
     font-size: 13px;
   }
   .orbital-caption .mono {
-    font-size: 10px;
+    font-size: 12px;
   }
   .caption-top {
     right: 0;
@@ -586,7 +586,7 @@
   }
   .orbital-signature {
     display: inline-flex;
-    font-size: 10px;
+    font-size: 12px;
     gap: 6px;
   }
   .orbital-control-row {
@@ -595,7 +595,7 @@
     gap: 10px;
   }
   .hero-motion-toggle {
-    font-size: 12px;
+    font-size: 13px;
     padding-right: 6px;
   }
   .hero-bottom {
@@ -610,7 +610,7 @@
   }
   .hero-origin {
     gap: 8px;
-    font-size: 11px;
+    font-size: 12.5px;
   }
   .origin-symbol {
     width: 28px;
@@ -625,7 +625,7 @@
   }
   .hero-scroll {
     gap: 10px;
-    font-size: 11px;
+    font-size: 12.5px;
   }
   .hero-scroll-icon {
     width: 34px;
@@ -637,19 +637,19 @@
     height: 385px;
   }
   .orbital-signature {
-    font-size: 10px;
+    font-size: 12px;
   }
   .hero-origin {
-    font-size: 11px;
+    font-size: 12.5px;
   }
   .hero-scroll {
-    font-size: 11px;
+    font-size: 12.5px;
     gap: 8px;
   }
 }
 @media (max-width: 370px) {
   .hero-eyebrow {
-    font-size: 11px;
+    font-size: 12.5px;
   }
   .hero h1 {
     font-size: 42px;
@@ -661,7 +661,7 @@
     gap: 8px;
   }
   .hero-actions > .button {
-    font-size: 10px;
+    font-size: 12px;
     padding-left: 12px;
     gap: 7px;
   }
@@ -673,7 +673,7 @@
     width: 12px;
   }
   .hero-secondary {
-    font-size: 10px;
+    font-size: 12px;
     padding-inline: 10px;
     gap: 7px;
   }
@@ -681,7 +681,7 @@
     width: 12px;
   }
   .hero-project-note {
-    font-size: 12px;
+    font-size: 13px;
   }
   .hero-visual {
     height: 335px;
@@ -695,10 +695,10 @@
     height: 25px;
   }
   .orbital-caption .mono {
-    font-size: 10px;
+    font-size: 12px;
   }
   .orbital-caption strong {
-    font-size: 12px;
+    font-size: 13px;
   }
   .orbital-signature {
     display: none;
@@ -710,10 +710,10 @@
     display: none;
   }
   .hero-origin {
-    font-size: 11px;
+    font-size: 12.5px;
   }
   .hero-scroll {
-    font-size: 11px;
+    font-size: 12.5px;
     gap: 7px;
   }
 }
