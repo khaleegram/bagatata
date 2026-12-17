@@ -32,7 +32,7 @@ test.describe("claiming packs", () => {
     request,
   }) => {
     const html = await (await request.get("/final-year-projects")).text();
-    expect(html).toContain("Hausa-Language WhatsApp Chatbot");
+    expect(html).toContain("Antenatal Appointment Tracker");
     await page.goto("/final-year-projects#topics");
     await expect(page.locator("#site-splash")).toHaveCount(0, {
       timeout: 20000,
@@ -72,7 +72,7 @@ test.describe("claiming packs", () => {
     await expect(page.locator(".tb-card")).toHaveCount(19);
     // Nobody else is sent the claimed pack's text.
     const html = await (await request.get("/final-year-projects")).text();
-    expect(html).not.toContain("Hausa-Language WhatsApp Chatbot");
+    expect(html).not.toContain("Antenatal Appointment Tracker");
     // Remembered on this device after reload.
     await page.reload();
     await expect(

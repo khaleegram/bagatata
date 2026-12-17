@@ -4,6 +4,10 @@ import "server-only";
  * The topic bank. Every unclaimed pack is shown in full so students can read
  * before they claim; a claimed pack is locked to one student and is no longer
  * sent to anyone else.
+ *
+ * Every software topic must be buildable by one student as a plain web or
+ * mobile app on free tools. No WhatsApp Business API, SMS or USSD gateways,
+ * payment gateways, special hardware, or paid third-party APIs.
  */
 export type TopicTrack = "se" | "cyber";
 
@@ -21,8 +25,8 @@ export const topicPacks: TopicPack[] = [
     track: "se",
     themes: ["Maternal health", "Local languages", "Voice"],
     software: [
-      "A Hausa-Language WhatsApp Chatbot for Antenatal Appointment Reminders and Danger-Sign Triage in Primary Healthcare Centres",
-      "A Drug Expiry and Stock-Out Alert System for Patent Medicine Vendors Using Barcode Scanning",
+      "An Antenatal Appointment Tracker and Danger-Sign Checklist for Primary Healthcare Centres, with Hausa and English Screens",
+      "A Drug Expiry and Stock-Out Alert System for Patent Medicine Vendors",
     ],
     research:
       "Usability of Voice-Based Interfaces for Low-Literacy Users in Nigerian Mobile Health Applications",
@@ -33,7 +37,7 @@ export const topicPacks: TopicPack[] = [
     themes: ["Farming", "Market prices", "Offline-first"],
     software: [
       "An Offline-First Mobile App for Smallholder Farmers to Record Harvests and Compare Daily Prices Across Nearby Markets",
-      "A Tomato Post-Harvest Loss Predictor Using Storage Temperature and Transit-Time Data",
+      "A Post-Harvest Loss Calculator for Tomato Traders Based on Storage Days and Transport Time",
     ],
     research:
       "Factors Affecting the Adoption of Digital Price-Information Platforms Among Rural Farmers in Northern Nigeria",
@@ -43,7 +47,7 @@ export const topicPacks: TopicPack[] = [
     track: "se",
     themes: ["Commuting", "Tricycles", "Routes"],
     software: [
-      "A Tricycle (Keke) Route-Fare Estimator and Ride-Booking Platform for Intra-City Transport",
+      "A Tricycle (Keke) Route and Fare Guide for Intra-City Transport",
       "A Vehicle Maintenance Reminder and Mechanic-Booking System for Commercial Drivers",
     ],
     research:
@@ -55,7 +59,7 @@ export const topicPacks: TopicPack[] = [
     themes: ["Power", "Solar", "Billing"],
     software: [
       "A Shared-Generator Fuel Log and Fair-Billing System for Estate Residents",
-      "A Solar Panel Output Monitoring Dashboard Using ESP32 Sensors and a Web Interface",
+      "A Solar Power Usage and Battery Backup Calculator for Homes and Small Shops",
     ],
     research:
       "Root Causes of Prepaid Meter Complaints Among Urban Households in Nigeria: A Comparative Study",
@@ -77,7 +81,7 @@ export const topicPacks: TopicPack[] = [
     themes: ["POS agents", "Cash flow", "Savings"],
     software: [
       "A Cash-Float and Commission Tracking System for POS Agents with End-of-Day Reconciliation",
-      "A Rotating Savings (Ajo/Esusu) Group Manager with Contribution Reminders and Payout Scheduling",
+      "A Rotating Savings (Ajo/Esusu) Group Manager with Due-Date Tracking and Payout Scheduling",
     ],
     research:
       "Determinants of Trust in Agent Banking Services Among Low-Income Users in Nigeria",
@@ -85,9 +89,9 @@ export const topicPacks: TopicPack[] = [
   {
     id: 7,
     track: "se",
-    themes: ["Mosques", "Welfare", "Broadcasts"],
+    themes: ["Mosques", "Welfare", "Announcements"],
     software: [
-      "A Mosque Management System with Attendance, Welfare Requests and Announcement Broadcasts",
+      "A Mosque Management System with Attendance, Welfare Requests and an Announcement Board",
       "A Community Welfare Fund Transparency Ledger with Contribution and Disbursement Reports",
     ],
     research:
@@ -98,7 +102,7 @@ export const topicPacks: TopicPack[] = [
     track: "se",
     themes: ["Hostels", "Lost & found", "Library"],
     software: [
-      "A Campus Lost-and-Found Platform with Image Matching and Claim Verification",
+      "A Campus Lost-and-Found Board with Photo Posts, Search and Claim Verification Questions",
       "A Hostel Allocation and Maintenance-Complaint Tracking System",
     ],
     research:
@@ -109,7 +113,7 @@ export const topicPacks: TopicPack[] = [
     track: "se",
     themes: ["Waste", "Dispatch", "Maps"],
     software: [
-      "A Household Waste Collection Scheduling and Pickup-Tracking System for Private Waste Operators",
+      "A Household Waste Collection Scheduling and Pickup Status System for Private Waste Operators",
       "A Dispatch Rider Assignment and Proof-of-Delivery System for Small Businesses",
     ],
     research:
@@ -120,7 +124,7 @@ export const topicPacks: TopicPack[] = [
     track: "se",
     themes: ["Roads", "Flooding", "Civic reporting"],
     software: [
-      "A Geo-Tagged Citizen Reporting Platform for Potholes, Blocked Drains and Flood Hotspots",
+      "A Citizen Reporting Platform for Potholes, Blocked Drains and Flood Hotspots with Location Pins on a Free Map",
       "A Ward-Level Public Notice Board Platform for Local Government Announcements",
     ],
     research:
@@ -173,10 +177,10 @@ export const topicPacks: TopicPack[] = [
   {
     id: 15,
     track: "cyber",
-    themes: ["Phishing", "SMS scams", "Banking"],
+    themes: ["Phishing", "Scam alerts", "Banking"],
     software: [
-      "A Machine Learning Detector for Phishing and Fake-Alert SMS Messages in Nigerian Banking Contexts",
-      "A Browser Extension That Flags Fake Online Stores and Investment Scam Websites",
+      "A Checker That Flags Suspicious Bank-Alert Messages Pasted by Users, Using Rules and a Simple Classifier",
+      "A Fake Online Store and Investment Scam Website Checker Based on Link and Page Warning Signs",
     ],
     research:
       "Public Awareness of Social-Engineering Attacks Among Mobile Money Users in Nigeria",
@@ -186,7 +190,7 @@ export const topicPacks: TopicPack[] = [
     track: "cyber",
     themes: ["Fraud", "Transactions", "Anomalies"],
     software: [
-      "An Anomaly Detection System for Suspicious POS and Transfer Transaction Patterns",
+      "A Suspicious Transaction Flagging System for Uploaded POS and Transfer Records Using Simple Statistical Rules",
       "A Community-Verified Fraud Report Registry for Phone and Account Numbers",
     ],
     research:
@@ -208,8 +212,8 @@ export const topicPacks: TopicPack[] = [
     track: "cyber",
     themes: ["Passwords", "MFA", "Small business"],
     software: [
-      "A Lightweight Multi-Factor Authentication Module for Small-Business Web Apps Using One-Time Codes and Device Recognition",
-      "A Password Strength and Breach-Exposure Checker Tuned to Common Nigerian Naming Patterns",
+      "A Lightweight Two-Factor Authentication Module for Small-Business Web Apps Using Authenticator-App Codes",
+      "A Password Strength Checker Tuned to Common Nigerian Naming Patterns",
     ],
     research:
       "Password Habits and Account-Takeover Risk Among University Students",
@@ -228,10 +232,10 @@ export const topicPacks: TopicPack[] = [
   {
     id: 20,
     track: "cyber",
-    themes: ["Wi-Fi", "IoT", "Monitoring"],
+    themes: ["Wi-Fi", "Networks", "Risk"],
     software: [
-      "A Campus Wi-Fi Rogue Access Point and Intrusion Alert System",
-      "A Smart Door-Lock Monitor with Intrusion Notification Using ESP32",
+      "A Wi-Fi Network Security Checklist and Risk Scoring Tool for Small Offices and Hostels",
+      "A Home and Office Network Device Inventory and Risk Register Web App",
     ],
     research:
       "Security Risks of Unsecured IoT Devices in Nigerian Homes and Small Offices: A Survey",
