@@ -85,13 +85,13 @@ export const topicPacks: TopicPack[] = [
   {
     id: 7,
     track: "se",
-    themes: ["Mosques & churches", "Welfare", "Broadcasts"],
+    themes: ["Mosques", "Welfare", "Broadcasts"],
     software: [
-      "A Congregation Management System for Mosques and Churches with Attendance, Welfare Requests and Announcement Broadcasts",
+      "A Mosque Management System with Attendance, Welfare Requests and Announcement Broadcasts",
       "A Community Welfare Fund Transparency Ledger with Contribution and Disbursement Reports",
     ],
     research:
-      "The Role of Digital Communication Tools in Community Mobilisation Among Religious Organisations in Nigeria",
+      "The Role of Digital Communication Tools in Community Mobilisation Among Mosque Committees in Nigeria",
   },
   {
     id: 8,
