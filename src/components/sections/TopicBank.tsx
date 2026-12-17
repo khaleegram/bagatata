@@ -14,11 +14,10 @@ export interface OpenPack {
 }
 interface Revealed {
   id: number;
-  code: string;
   software: [string, string];
   research: string;
 }
-const STORAGE_KEY = "bgt-topic-code";
+const STORAGE_KEY = "bgt-topic-phone";
 type Filter = "all" | "se" | "cyber";
 
 export function TopicBank({
@@ -36,7 +35,7 @@ export function TopicBank({
   const [mine, setMine] = useState<Revealed | null>(null);
   const [status, setStatus] = useState<"idle" | "sending">("idle");
   const [message, setMessage] = useState("");
-  const [lookupCode, setLookupCode] = useState("");
+  const [lookupPhone, setLookupPhone] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
   const mineHeading = useRef<HTMLHeadingElement>(null);
 
@@ -47,12 +46,12 @@ export function TopicBank({
 
   // Remember a student's pack on this phone so they can reopen it.
   useEffect(() => {
-    const code = localStorage.getItem(STORAGE_KEY);
-    if (!code || !configured) return;
+    const whatsapp = localStorage.getItem(STORAGE_KEY);
+    if (!whatsapp || !configured) return;
     fetch("/api/topics/lookup", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ code }),
+      body: JSON.stringify({ whatsapp }),
     })
       .then((response) => (response.ok ? response.json() : null))
       .then((result) => result?.pack && setMine(result.pack))
@@ -88,8 +87,14 @@ export function TopicBank({
       });
       const result = await response.json();
       if (response.ok && result?.pack) {
-        localStorage.setItem(STORAGE_KEY, result.pack.code);
+        localStorage.setItem(STORAGE_KEY, String(data.whatsapp));
         setList((current) => current.filter((pack) => pack.id !== selected.id));
+        setMine(result.pack);
+        close();
+        return;
+      }
+      if (result?.existing && result?.pack) {
+        localStorage.setItem(STORAGE_KEY, String(data.whatsapp));
         setMine(result.pack);
         close();
         return;
@@ -114,13 +119,13 @@ export function TopicBank({
     const response = await fetch("/api/topics/lookup", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ code: lookupCode }),
+      body: JSON.stringify({ whatsapp: lookupPhone }),
     }).catch(() => null);
     const result = await response?.json().catch(() => null);
     if (result?.pack) {
-      localStorage.setItem(STORAGE_KEY, result.pack.code);
+      localStorage.setItem(STORAGE_KEY, lookupPhone);
       setMine(result.pack);
-    } else setMessage(result?.error ?? "We couldn’t find that code.");
+    } else setMessage(result?.error ?? "We couldn’t find that number.");
   }
 
   return (
@@ -217,16 +222,18 @@ export function TopicBank({
       </ul>
 
       <form className="tb-reopen" onSubmit={reopen}>
-        <label htmlFor="tb-code">Already claimed? Enter your claim code</label>
+        <label htmlFor="tb-code">
+          Already claimed a pack? Enter your WhatsApp number
+        </label>
         <div>
           <input
             id="tb-code"
-            value={lookupCode}
-            onChange={(event) => setLookupCode(event.target.value)}
-            placeholder="BGT-T-XXXXX"
-            maxLength={12}
-            autoCapitalize="characters"
-            autoComplete="off"
+            value={lookupPhone}
+            onChange={(event) => setLookupPhone(event.target.value)}
+            type="tel"
+            placeholder="0803 000 0000"
+            maxLength={20}
+            autoComplete="tel"
           />
           <button type="submit">Open my pack</button>
         </div>
@@ -359,9 +366,6 @@ function MyPack({
         >
           {copied === "all" ? "Copied ✓" : "Copy all 3"}
         </button>
-        <p>
-          Claim code: <code>{pack.code}</code> — save it to reopen this pack.
-        </p>
       </div>
       <p className="tb-mine-note">
         These are suggestions, unique within Bagatata’s topic bank. Your

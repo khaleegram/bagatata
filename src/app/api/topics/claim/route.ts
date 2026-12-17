@@ -1,7 +1,12 @@
 import { allowInquiry } from "@/lib/contact";
 import { dbIsConfigured } from "@/lib/db";
 import { readJsonBody } from "@/lib/http";
-import { claimPack, normalisePhone, validPhone } from "@/lib/topics";
+import {
+  claimPack,
+  lookupPackByPhone,
+  normalisePhone,
+  validPhone,
+} from "@/lib/topics";
 
 export const runtime = "nodejs";
 
@@ -49,14 +54,17 @@ export async function POST(request: Request) {
         },
         { status: 409 },
       );
-    if (result.reason === "phone")
+    if (result.reason === "phone") {
+      // One pack per number: show them the pack they already have.
+      const existing = await lookupPackByPhone(whatsapp);
       return Response.json(
         {
-          error:
-            "This WhatsApp number has already claimed a pack. Use your claim code to open it.",
+          error: "This WhatsApp number already has a pack.",
+          ...(existing ? { pack: existing, existing: true } : {}),
         },
         { status: 409 },
       );
+    }
     return Response.json(
       { error: "That pack doesn’t exist." },
       { status: 404 },

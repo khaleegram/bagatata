@@ -5,7 +5,6 @@ import { topicPacks, type TopicPack } from "@/content/topic-packs";
 
 export interface ClaimedPack {
   id: number;
-  code: string;
   software: [string, string];
   research: string;
 }
@@ -46,9 +45,8 @@ function newCode() {
   return `BGT-T-${Array.from({ length: 5 }, () => alphabet[randomInt(alphabet.length)]).join("")}`;
 }
 
-const reveal = (pack: TopicPack, code: string): ClaimedPack => ({
+const reveal = (pack: TopicPack): ClaimedPack => ({
   id: pack.id,
-  code,
   software: pack.software,
   research: pack.research,
 });
@@ -99,7 +97,7 @@ export async function claimPack(input: {
         ],
       );
       return rows.length
-        ? { ok: true, pack: reveal(pack, code) }
+        ? { ok: true, pack: reveal(pack) }
         : { ok: false, reason: "taken" };
     } catch (error) {
       const err = error as { code?: string; constraint?: string };
@@ -116,15 +114,18 @@ export async function claimPack(input: {
   throw new Error("Could not allocate a claim code");
 }
 
-export async function lookupPack(code: string): Promise<ClaimedPack | null> {
+/** Reopen a student's own pack from the WhatsApp number they claimed it with. */
+export async function lookupPackByPhone(
+  whatsapp: string,
+): Promise<ClaimedPack | null> {
   await ensurePacks();
   const db = await getDb();
   const { rows } = await db.query<{ id: number }>(
-    "SELECT id FROM topic_packs WHERE claim_code = $1",
-    [code.trim().toUpperCase()],
+    "SELECT id FROM topic_packs WHERE claimed_whatsapp_norm = $1",
+    [normalisePhone(whatsapp)],
   );
   const pack = topicPacks.find((item) => item.id === Number(rows[0]?.id));
-  return pack ? reveal(pack, code.trim().toUpperCase()) : null;
+  return pack ? reveal(pack) : null;
 }
 
 export interface PackClaimRow {

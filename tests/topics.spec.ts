@@ -67,7 +67,7 @@ test.describe("claiming packs", () => {
     await expect(
       page.getByRole("heading", { name: "Your 3 topics" }),
     ).toBeVisible();
-    await expect(page.getByText(/BGT-T-[A-Z0-9]{5}/).first()).toBeVisible();
+    await expect(page.getByText(/BGT-T-/)).toHaveCount(0);
     await expect(page.locator(".tb-left")).toContainText("19");
     await expect(page.locator(".tb-card")).toHaveCount(19);
     // Nobody else is sent the claimed pack's text.
@@ -92,7 +92,8 @@ test.describe("claiming packs", () => {
       data: claim(5, "+234 803 111 2222"), // same number as Aisha, different format
     });
     expect(samePhone.status()).toBe(409);
-    expect((await samePhone.json()).error).toMatch(/already claimed/);
+    // They are shown the pack they already hold instead of an error wall.
+    expect((await samePhone.json()).existing).toBe(true);
     const bad = await request.post("/api/topics/claim", {
       data: claim(5, "12"),
     });
@@ -113,24 +114,24 @@ test.describe("claiming packs", () => {
     expect([a.status(), b.status()].sort()).toEqual([200, 409]);
   });
 
-  test("claim code reopens the pack; wrong codes do not", async ({
+  test("a student reopens their pack by WhatsApp number; strangers get nothing", async ({
     request,
   }) => {
     const claimed = await request.post("/api/topics/claim", {
-      data: claim(3, "08031230003", "Code Tester"),
+      data: claim(3, "08031230003", "Number Tester"),
     });
     const { pack } = await claimed.json();
-    expect(pack.code).toMatch(/^BGT-T-[A-Z0-9]{5}$/);
+    expect(pack.code).toBeUndefined();
     const ok = await request.post("/api/topics/lookup", {
-      data: { code: pack.code },
+      data: { whatsapp: "+234 803 123 0003" },
     });
     expect((await ok.json()).pack.software).toHaveLength(2);
     const none = await request.post("/api/topics/lookup", {
-      data: { code: "BGT-T-ZZZZZ" },
+      data: { whatsapp: "08000000000" },
     });
     expect(none.status()).toBe(404);
     const junk = await request.post("/api/topics/lookup", {
-      data: { code: "nope" },
+      data: { whatsapp: "nope" },
     });
     expect(junk.status()).toBe(400);
   });
