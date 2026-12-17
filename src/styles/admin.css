@@ -358,3 +358,29 @@
     flex-direction: column;
   }
 }
+
+.adm-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 4px 0 18px;
+}
+.adm-tabs a {
+  padding: 9px 16px;
+  border: 1px solid #ddb47a33;
+  border-radius: 100px;
+  font-size: 14px;
+}
+.adm-tabs a[aria-current="page"] {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #1c170f;
+  font-weight: 600;
+}
+.adm-row-main small {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+p.adm-notice {
+  margin: 0 0 18px;
+  color: var(--text-secondary);
+}

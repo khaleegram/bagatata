@@ -10,6 +10,7 @@ import {
   requireAdmin,
   startAdminSession,
 } from "@/lib/admin-auth";
+import { releasePack } from "@/lib/topics";
 import {
   addEnquiryNote,
   deleteEnquiry,
@@ -66,4 +67,12 @@ export async function removeEnquiry(formData: FormData) {
   await deleteEnquiry(text(formData, "reference"));
   revalidatePath("/admin");
   redirect("/admin");
+}
+
+export async function releaseTopicPack(formData: FormData) {
+  await requireAdmin();
+  const id = Number(text(formData, "id"));
+  if (Number.isInteger(id)) await releasePack(id);
+  revalidatePath("/admin/topics");
+  revalidatePath("/project-topics");
 }

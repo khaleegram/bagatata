@@ -30,3 +30,17 @@ CREATE TABLE IF NOT EXISTS enquiry_events (
 );
 CREATE INDEX IF NOT EXISTS enquiry_events_enquiry_idx
   ON enquiry_events (enquiry_id, created_at);
+
+-- Project topic bank: one student per pack. Topic text lives in code
+-- (src/content/topic-packs.ts); this table only records who claimed what.
+CREATE TABLE IF NOT EXISTS topic_packs (
+  id                    INT PRIMARY KEY,
+  claim_code            TEXT UNIQUE,
+  claimed_at            TIMESTAMPTZ,
+  claimed_name          TEXT,
+  claimed_whatsapp      TEXT,
+  claimed_whatsapp_norm TEXT,
+  claimed_track         TEXT
+);
+CREATE UNIQUE INDEX IF NOT EXISTS topic_packs_phone_idx
+  ON topic_packs (claimed_whatsapp_norm) WHERE claimed_whatsapp_norm IS NOT NULL;

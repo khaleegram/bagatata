@@ -1,6 +1,7 @@
 import { allowInquiry, contactIsConfigured } from "@/lib/contact";
 import { dbIsConfigured } from "@/lib/db";
 import { saveEnquiry } from "@/lib/enquiries";
+import { sameOrigin } from "@/lib/http";
 import {
   deliverProjectRequest,
   fypIsConfigured,
@@ -11,8 +12,7 @@ import {
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
-  const origin = request.headers.get("origin");
-  if (origin && origin !== new URL(request.url).origin)
+  if (!sameOrigin(request))
     return Response.json(
       { error: "Please send your request from this website." },
       { status: 403 },

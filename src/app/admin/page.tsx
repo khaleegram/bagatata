@@ -59,6 +59,13 @@ export default async function AdminPage({
         </form>
       </div>
 
+      <nav className="adm-tabs" aria-label="Admin sections">
+        <Link href="/admin" aria-current="page">
+          Project enquiries
+        </Link>
+        <Link href="/admin/topics">Topic claims</Link>
+      </nav>
+
       <div className="adm-stats">
         <div className="adm-card">
           <strong>{total}</strong>

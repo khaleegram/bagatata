@@ -36,6 +36,14 @@ export default function PrivacyPage() {
         be uploaded through the form. You can ask for your request to be
         deleted. Retention periods are awaiting review.
       </p>
+      <h2>Project topic packs</h2>
+      <p>
+        When you claim a topic pack we save your name, WhatsApp number,
+        department and the pack you chose, so the pack stays locked to you and
+        Bagatata can follow up on WhatsApp. The same number cannot claim more
+        than one pack. Retention periods are awaiting review, and you can ask
+        for your details to be deleted.
+      </p>
       <h2>Technical safeguards</h2>
       <p>
         The general contact form does not keep a database or log message bodies.
