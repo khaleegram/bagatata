@@ -1,9 +1,9 @@
 import "server-only";
 
 /**
- * The topic bank. Each pack is claimed by exactly one student, so the full
- * titles live only on the server and are revealed on a successful claim.
- * Public pages see `topicTeasers` (track + themes) only.
+ * The topic bank. Every unclaimed pack is shown in full so students can read
+ * before they claim; a claimed pack is locked to one student and is no longer
+ * sent to anyone else.
  */
 export type TopicTrack = "se" | "cyber";
 
@@ -237,9 +237,3 @@ export const topicPacks: TopicPack[] = [
       "Security Risks of Unsecured IoT Devices in Nigerian Homes and Small Offices: A Survey",
   },
 ];
-
-export const topicTeasers = topicPacks.map(({ id, track, themes }) => ({
-  id,
-  track,
-  themes,
-}));

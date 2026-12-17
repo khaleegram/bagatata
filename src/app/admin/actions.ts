@@ -74,5 +74,5 @@ export async function releaseTopicPack(formData: FormData) {
   const id = Number(text(formData, "id"));
   if (Number.isInteger(id)) await releasePack(id);
   revalidatePath("/admin/topics");
-  revalidatePath("/project-topics");
+  revalidatePath("/final-year-projects");
 }

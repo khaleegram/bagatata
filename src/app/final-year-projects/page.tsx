@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
+import { FypTabs } from "@/components/sections/FypTabs";
+import { TopicBank } from "@/components/sections/TopicBank";
 import { ProjectRequestForm } from "@/components/sections/ProjectRequestForm";
 import { Arrow } from "@/components/ui/Arrow";
 import { FypScene } from "@/components/sections/FypScene";
 import { fypCopy, fypServices } from "@/content/final-year";
+import { topicPacks } from "@/content/topic-packs";
+import { dbIsConfigured } from "@/lib/db";
 import { fypIsConfigured } from "@/lib/final-year";
+import { claimedPackIds } from "@/lib/topics";
 import { siteConfig } from "@/lib/site-config";
 import "@/styles/final-year.css";
 
@@ -16,7 +21,21 @@ export const metadata: Metadata = {
     : undefined,
 };
 
-export default function FinalYearProjectsPage() {
+export const dynamic = "force-dynamic";
+
+export default async function FinalYearProjectsPage() {
+  const topicsConfigured = dbIsConfigured();
+  let claimed = new Set<number>();
+  if (topicsConfigured) {
+    try {
+      claimed = await claimedPackIds();
+    } catch {
+      // Topics show as unavailable instead of breaking the page.
+    }
+  }
+  // Claimed packs are never sent to the browser.
+  const open = topicPacks.filter((pack) => !claimed.has(pack.id));
+
   return (
     <>
       <section className="fyp-hero" aria-labelledby="fyp-title">
@@ -42,11 +61,23 @@ export default function FinalYearProjectsPage() {
                 <Arrow />
               </span>
             </a>
+            <a href="#topics" className="fyp-hero-link">
+              Or get a project topic
+            </a>
           </div>
           <FypScene scene="idle" cycling className="fyp-hero-stage" />
         </div>
       </section>
-      <ProjectRequestForm configured={fypIsConfigured()} />
+      <FypTabs
+        request={<ProjectRequestForm configured={fypIsConfigured()} />}
+        topics={
+          <TopicBank
+            packs={open}
+            total={topicPacks.length}
+            configured={topicsConfigured}
+          />
+        }
+      />
     </>
   );
 }

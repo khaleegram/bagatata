@@ -22,7 +22,9 @@ export function ProjectRequestForm({ configured }: { configured: boolean }) {
   const [reference, setReference] = useState("");
   const successHeading = useRef<HTMLHeadingElement>(null);
   const selected = fypServices.find((item) => item.id === service);
-  const today = new Date().toISOString().slice(0, 10);
+  // Research has no sub-options, so the numbering shifts up by one.
+  const hasDetail = (selected?.options.length ?? 0) > 0;
+  const step = (n: number) => (hasDetail ? n : n - 1);
 
   useEffect(() => {
     if (status === "sent") successHeading.current?.focus();
@@ -127,21 +129,23 @@ export function ProjectRequestForm({ configured }: { configured: boolean }) {
 
           {selected && (
             <>
-              <fieldset className="fyp-group">
-                <legend>
-                  <b>2</b>
-                  {selected.detailLabel}
-                </legend>
-                <div className="fyp-chips" key={selected.id}>
-                  {selected.options.map((option) => (
-                    <Chip name="serviceDetail" value={option} key={option} />
-                  ))}
-                </div>
-              </fieldset>
+              {hasDetail && (
+                <fieldset className="fyp-group">
+                  <legend>
+                    <b>2</b>
+                    {selected.detailLabel}
+                  </legend>
+                  <div className="fyp-chips" key={selected.id}>
+                    {selected.options.map((option) => (
+                      <Chip name="serviceDetail" value={option} key={option} />
+                    ))}
+                  </div>
+                </fieldset>
+              )}
 
               <fieldset className="fyp-group">
                 <legend>
-                  <b>3</b>Where are you with the project?
+                  <b>{step(3)}</b>Where are you with the project?
                 </legend>
                 <div className="fyp-chips">
                   {fypStages.map((stage) => (
@@ -152,7 +156,7 @@ export function ProjectRequestForm({ configured }: { configured: boolean }) {
 
               <fieldset className="fyp-group">
                 <legend>
-                  <b>4</b>Your details
+                  <b>{step(4)}</b>Your details
                 </legend>
                 <div className="fyp-grid">
                   <Field
@@ -187,15 +191,18 @@ export function ProjectRequestForm({ configured }: { configured: boolean }) {
                   <input
                     id="deadline"
                     name="deadline"
-                    type="date"
-                    min={today}
+                    inputMode="numeric"
+                    placeholder="DD/MM/YYYY"
+                    pattern="\d{1,2}[/.\-]\d{1,2}[/.\-]\d{4}"
+                    maxLength={10}
+                    autoComplete="off"
                   />
                 </div>
               </fieldset>
 
               <fieldset className="fyp-group">
                 <legend>
-                  <b>5</b>About your project
+                  <b>{step(5)}</b>About your project
                 </legend>
                 <div className="form-field">
                   <label htmlFor="description">

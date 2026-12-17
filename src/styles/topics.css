@@ -786,3 +786,53 @@
 .tb-consent input:checked::after {
   transform: rotate(-45deg) scale(1);
 }
+
+/* ---------- Topics inside the Final Year page ---------- */
+.tb-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  align-items: stretch;
+}
+.tb-card {
+  cursor: default;
+  align-content: start;
+}
+.tb-topics {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tb-topics li {
+  display: grid;
+  gap: 4px;
+  padding-top: 14px;
+  border-top: 1px solid #ddb47a24;
+}
+.tb-topics p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.tb-claim {
+  width: 100%;
+  justify-content: space-between;
+  align-self: end;
+}
+.tb-claim > span {
+  display: inline-grid;
+  place-items: center;
+}
+.tb-fine {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.tb-fine a {
+  color: var(--gold);
+}
+.tb-section {
+  padding-top: 8px;
+}
+.tb-section{padding-top:28px}

@@ -14,26 +14,21 @@ export const fypServices = [
   {
     id: "documentation",
     title: "Project Documentation",
-    summary: "Academic and technical write-ups for your project.",
-    detailLabel: "What do you need documented?",
+    summary: "Chapters, diagrams and write-ups for your project.",
+    detailLabel: "What are you documenting?",
     options: [
-      "System design and technical documentation",
-      "Report structure, formatting and referencing",
-      "Review of a draft I have written",
-      "Not sure yet",
+      "Web application",
+      "Mobile application",
+      "AI / Machine Learning system",
+      "Other software system",
     ],
   },
   {
     id: "research",
     title: "Research Projects",
     summary: "Guidance on topic, methodology and analysis.",
-    detailLabel: "Where do you need support?",
-    options: [
-      "Topic and scope refinement",
-      "Methodology and data collection",
-      "Data analysis",
-      "Not sure yet",
-    ],
+    detailLabel: "",
+    options: [],
   },
 ] as const;
 

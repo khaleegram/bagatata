@@ -26,11 +26,9 @@ function Navigation({ pathname }: { pathname: string }) {
     ? "products"
     : pathname.startsWith("/final-year-projects")
       ? "final-year"
-      : pathname.startsWith("/project-topics")
-        ? "project-topics"
-        : pathname === "/"
-          ? section
-          : undefined;
+      : pathname === "/"
+        ? section
+        : undefined;
 
   useEffect(() => {
     const update = () => {
@@ -214,8 +212,7 @@ function Navigation({ pathname }: { pathname: string }) {
                 className="nav-link"
                 aria-current={
                   current === item.section
-                    ? item.section === "final-year" ||
-                      item.section === "project-topics"
+                    ? item.section === "final-year"
                       ? "page"
                       : "location"
                     : undefined
@@ -347,8 +344,7 @@ function Navigation({ pathname }: { pathname: string }) {
                 className="mobile-main-link"
                 aria-current={
                   current === item.section
-                    ? item.section === "final-year" ||
-                      item.section === "project-topics"
+                    ? item.section === "final-year"
                       ? "page"
                       : "location"
                     : undefined

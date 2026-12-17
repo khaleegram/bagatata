@@ -25,45 +25,54 @@ test.describe("claiming packs", () => {
     packId,
     name,
     whatsapp,
-    track: "Software Engineering",
-    consent: true,
   });
 
-  test("public page lists packs but never leaks topic text", async ({
+  test("every open pack shows its topics before claiming", async ({
     page,
     request,
   }) => {
-    const html = await (await request.get("/project-topics")).text();
-    expect(html).not.toContain("Hausa-Language WhatsApp Chatbot");
-    expect(html).not.toContain("Tricycle (Keke)");
-    await page.goto("/project-topics");
+    const html = await (await request.get("/final-year-projects")).text();
+    expect(html).toContain("Hausa-Language WhatsApp Chatbot");
+    await page.goto("/final-year-projects#topics");
+    await expect(page.locator("#site-splash")).toHaveCount(0, {
+      timeout: 20000,
+    });
+    await expect(page.locator("#fyp-panel-topics")).toBeVisible();
+    await expect(page.locator("#fyp-panel-request")).toBeHidden();
     await expect(page.locator(".tb-card")).toHaveCount(20);
     await expect(page.locator(".tb-left")).toContainText("20");
   });
 
-  test("a student claims a pack through the page and it locks", async ({
+  test("/project-topics redirects into the Final Year page", async ({
     page,
   }) => {
     await page.goto("/project-topics");
+    await expect(page).toHaveURL(/\/final-year-projects#topics/);
+  });
+
+  test("a student claims a pack through the page and it disappears", async ({
+    page,
+    request,
+  }) => {
+    await page.goto("/final-year-projects#topics");
     await expect(page.locator("#site-splash")).toHaveCount(0, {
       timeout: 20000,
     });
-    await page.locator(".tb-card").first().click();
+    await page.locator(".tb-claim").first().click();
     const dialog = page.getByRole("dialog");
+    await expect(dialog.getByLabel("Department")).toHaveCount(0);
     await dialog.getByLabel("Full name").fill("Aisha Bello");
     await dialog.getByLabel("WhatsApp number").fill("08031112222");
-    await dialog.getByLabel("Department").selectOption("Software Engineering");
-    await dialog.getByRole("checkbox").check();
     await dialog.getByRole("button", { name: "Claim this pack" }).click();
     await expect(
       page.getByRole("heading", { name: "Your 3 topics" }),
     ).toBeVisible();
-    await expect(
-      page.getByText("Hausa-Language WhatsApp Chatbot"),
-    ).toBeVisible();
     await expect(page.getByText(/BGT-T-[A-Z0-9]{5}/).first()).toBeVisible();
     await expect(page.locator(".tb-left")).toContainText("19");
-    await expect(page.locator(".tb-card").first()).toBeDisabled();
+    await expect(page.locator(".tb-card")).toHaveCount(19);
+    // Nobody else is sent the claimed pack's text.
+    const html = await (await request.get("/final-year-projects")).text();
+    expect(html).not.toContain("Hausa-Language WhatsApp Chatbot");
     // Remembered on this device after reload.
     await page.reload();
     await expect(
@@ -85,7 +94,7 @@ test.describe("claiming packs", () => {
     expect(samePhone.status()).toBe(409);
     expect((await samePhone.json()).error).toMatch(/already claimed/);
     const bad = await request.post("/api/topics/claim", {
-      data: { ...claim(5, "12"), consent: true },
+      data: claim(5, "12"),
     });
     expect(bad.status()).toBe(400);
   });

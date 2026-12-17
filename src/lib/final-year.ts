@@ -33,6 +33,28 @@ export function newReference(now = new Date()) {
   return `BGT-FYP-${date}-${code}`;
 }
 
+/** Accepts DD/MM/YYYY (Nigerian format) or YYYY-MM-DD; returns ISO, "" or null. */
+export function parseDeadline(value: string): string | null {
+  if (!value) return "";
+  const local = value.match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})$/);
+  const iso = value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  const parts = local
+    ? [local[3], local[2], local[1]]
+    : iso
+      ? [iso[1], iso[2], iso[3]]
+      : null;
+  if (!parts) return null;
+  const [y, m, d] = parts.map(Number) as [number, number, number];
+  const date = new Date(Date.UTC(y, m - 1, d));
+  if (
+    date.getUTCFullYear() !== y ||
+    date.getUTCMonth() !== m - 1 ||
+    date.getUTCDate() !== d
+  )
+    return null;
+  return date.toISOString().slice(0, 10);
+}
+
 export function validateProjectRequest(input: unknown): {
   data?: ProjectRequest;
   error?: string;
@@ -53,7 +75,7 @@ export function validateProjectRequest(input: unknown): {
     department = text("department", 2, 150),
     programme = text("programme", 2, 150),
     description = text("description", 20, 3000),
-    deadline = text("deadline", 0, 10) ?? "";
+    deadlineInput = text("deadline", 0, 12) ?? "";
   if (
     !name ||
     !whatsapp ||
@@ -73,15 +95,20 @@ export function validateProjectRequest(input: unknown): {
     return { error: "Enter a valid WhatsApp number." };
   if (/[\r\n]/.test(name + email))
     return { error: "Please check your name and email." };
-  if (deadline && !/^\d{4}-\d{2}-\d{2}$/.test(deadline))
-    return { error: "Enter a valid deadline date." };
+  const deadline = parseDeadline(deadlineInput);
+  if (deadline === null) return { error: "Enter the deadline as DD/MM/YYYY." };
   const stage = raw.stage;
   if (!fypStages.some((value) => value === stage))
     return { error: "Select your project stage." };
   const service = fypServices.find((item) => item.id === raw.service);
   if (!service) return { error: "Select a service." };
-  const detail = raw.serviceDetail;
-  if (!service.options.some((value) => value === detail))
+  // Research has no sub-options; the others must pick one of theirs.
+  const detail =
+    service.options.length === 0 ? "" : (raw.serviceDetail as unknown);
+  if (
+    service.options.length > 0 &&
+    !service.options.some((value) => value === detail)
+  )
     return { error: `${service.detailLabel} Please choose one option.` };
   if (raw.consent !== "on" && raw.consent !== true)
     return { error: "Please confirm you have read the privacy notice." };
@@ -119,7 +146,7 @@ export async function deliverProjectRequest(
       subject: `[${reference}] ${data.service} request`,
       text: [
         `Reference: ${reference}`,
-        `Service: ${data.service} — ${data.serviceDetail}`,
+        `Service: ${data.service}${data.serviceDetail ? ` — ${data.serviceDetail}` : ""}`,
         `Stage: ${data.stage}`,
         `Deadline: ${data.deadline || "Not provided"}`,
         "",

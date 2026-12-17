@@ -35,9 +35,15 @@ export default async function EnquiryPage({
   const { enquiry: e, events } = found;
 
   const details: [string, string][] = [
-    ["Service", `${e.service} — ${e.serviceDetail}`],
+    [
+      "Service",
+      e.serviceDetail ? `${e.service} — ${e.serviceDetail}` : e.service,
+    ],
     ["Project stage", e.stage],
-    ["Deadline", e.deadline ?? "Not given"],
+    [
+      "Deadline",
+      e.deadline ? e.deadline.split("-").reverse().join("/") : "Not given",
+    ],
     ["University", e.university],
     ["Department", e.department],
     ["Programme", e.programme],

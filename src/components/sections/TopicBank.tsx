@@ -5,11 +5,12 @@ import { useEffect, useRef, useState } from "react";
 import { Arrow } from "@/components/ui/Arrow";
 import "@/styles/topics.css";
 
-export interface PackTeaser {
+export interface OpenPack {
   id: number;
   track: "se" | "cyber";
   themes: [string, string, string];
-  claimed: boolean;
+  software: [string, string];
+  research: string;
 }
 interface Revealed {
   id: number;
@@ -22,14 +23,16 @@ type Filter = "all" | "se" | "cyber";
 
 export function TopicBank({
   packs,
+  total,
   configured,
 }: {
-  packs: PackTeaser[];
+  packs: OpenPack[];
+  total: number;
   configured: boolean;
 }) {
   const [list, setList] = useState(packs);
   const [filter, setFilter] = useState<Filter>("all");
-  const [selected, setSelected] = useState<PackTeaser | null>(null);
+  const [selected, setSelected] = useState<OpenPack | null>(null);
   const [mine, setMine] = useState<Revealed | null>(null);
   const [status, setStatus] = useState<"idle" | "sending">("idle");
   const [message, setMessage] = useState("");
@@ -37,7 +40,7 @@ export function TopicBank({
   const dialog = useRef<HTMLDialogElement>(null);
   const mineHeading = useRef<HTMLHeadingElement>(null);
 
-  const left = list.filter((pack) => !pack.claimed).length;
+  const left = list.length;
   const shown = list.filter(
     (pack) => filter === "all" || pack.track === filter,
   );
@@ -60,7 +63,7 @@ export function TopicBank({
     if (mine) mineHeading.current?.focus();
   }, [mine]);
 
-  function open(pack: PackTeaser) {
+  function open(pack: OpenPack) {
     setSelected(pack);
     setMessage("");
     dialog.current?.showModal();
@@ -86,21 +89,13 @@ export function TopicBank({
       const result = await response.json();
       if (response.ok && result?.pack) {
         localStorage.setItem(STORAGE_KEY, result.pack.code);
-        setList((current) =>
-          current.map((pack) =>
-            pack.id === selected.id ? { ...pack, claimed: true } : pack,
-          ),
-        );
+        setList((current) => current.filter((pack) => pack.id !== selected.id));
         setMine(result.pack);
         close();
         return;
       }
       if (result?.taken)
-        setList((current) =>
-          current.map((pack) =>
-            pack.id === selected.id ? { ...pack, claimed: true } : pack,
-          ),
-        );
+        setList((current) => current.filter((pack) => pack.id !== selected.id));
       setMessage(
         typeof result?.error === "string"
           ? result.error
@@ -129,20 +124,25 @@ export function TopicBank({
   }
 
   return (
-    <section className="container tb-section" id="packs">
+    <section
+      className="container tb-section"
+      id="packs"
+      aria-labelledby="tb-title"
+    >
       {mine && <MyPack pack={mine} headingRef={mineHeading} />}
 
       <div className="tb-head">
         <div>
-          <h2>Pick your pack</h2>
+          <h2 id="tb-title">Pick a project topic</h2>
           <p>
-            Each pack holds 3 topics: 2 software and 1 research. Once someone
-            claims a pack, nobody else on Bagatata can ever get it.
+            Each pack has 3 topics: 2 software and 1 research. Read them all,
+            then claim the one you want. Once you claim it, it’s yours and
+            disappears for everyone else.
           </p>
         </div>
         <p className="tb-left" aria-live="polite">
           <strong>{left}</strong>
-          <span>of {list.length} packs left</span>
+          <span>of {total} packs left</span>
         </p>
       </div>
 
@@ -167,39 +167,49 @@ export function TopicBank({
 
       {!configured && (
         <p className="tb-unavailable" role="note">
-          Topic packs aren’t open just yet. Please check back soon.
+          Project topics aren’t open just yet. Please check back soon.
+        </p>
+      )}
+
+      {configured && shown.length === 0 && (
+        <p className="tb-unavailable" role="note">
+          Every pack here has been claimed. Check the other filter or come back
+          soon.
         </p>
       )}
 
       <ul className="tb-grid">
         {shown.map((pack) => (
-          <li key={pack.id}>
-            <button
-              type="button"
-              className={`tb-card ${pack.claimed ? "is-claimed" : ""}`}
-              disabled={pack.claimed || !configured}
-              onClick={() => open(pack)}
-              aria-label={`Pack ${String(pack.id).padStart(2, "0")}, ${pack.claimed ? "already claimed" : "available"}. Themes: ${pack.themes.join(", ")}`}
-            >
-              <span className="tb-card-top">
-                <span className="tb-num">
-                  {String(pack.id).padStart(2, "0")}
-                </span>
-                <span className="tb-state">
-                  {pack.claimed ? <LockIcon /> : <span className="tb-dot" />}
-                  {pack.claimed ? "Claimed" : "Available"}
-                </span>
-              </span>
-              <span className="tb-themes">
-                {pack.themes.map((theme) => (
-                  <span key={theme}>{theme}</span>
-                ))}
-              </span>
-              <span className="tb-card-foot">
+          <li key={pack.id} className="tb-card">
+            <div className="tb-card-top">
+              <span className="tb-num">{String(pack.id).padStart(2, "0")}</span>
+              <span className="tb-state">
                 {pack.track === "cyber"
                   ? "Cyber Security"
                   : "Software Engineering"}
-                <i>2 software · 1 research</i>
+              </span>
+            </div>
+            <ol className="tb-topics">
+              {pack.software.map((title) => (
+                <li key={title}>
+                  <span className="tb-kind">Software</span>
+                  <p>{title}</p>
+                </li>
+              ))}
+              <li>
+                <span className="tb-kind">Research</span>
+                <p>{pack.research}</p>
+              </li>
+            </ol>
+            <button
+              type="button"
+              className="button button-gold tb-claim"
+              disabled={!configured}
+              onClick={() => open(pack)}
+            >
+              Claim pack {String(pack.id).padStart(2, "0")}
+              <span>
+                <Arrow />
               </span>
             </button>
           </li>
@@ -240,8 +250,8 @@ export function TopicBank({
               </button>
             </div>
             <p className="tb-dialog-note">
-              You’ll see all 3 topics straight away. This pack will be locked to
-              you.
+              Claiming is final. This pack becomes yours and disappears for
+              everyone else, so only claim it if you’re sure.
             </p>
             <label>
               Full name
@@ -264,17 +274,6 @@ export function TopicBank({
                 placeholder="+234 800 000 0000"
               />
             </label>
-            <label>
-              Department
-              <select name="track" required defaultValue="">
-                <option value="" disabled>
-                  Choose one
-                </option>
-                <option>Software Engineering</option>
-                <option>Cyber Security</option>
-                <option>Other</option>
-              </select>
-            </label>
             <div className="honeypot" aria-hidden="true">
               <label htmlFor="tb-website">Leave this empty</label>
               <input
@@ -284,13 +283,10 @@ export function TopicBank({
                 autoComplete="off"
               />
             </div>
-            <label className="tb-consent">
-              <input type="checkbox" name="consent" required />
-              <span>
-                I’m happy for Bagatata to contact me on WhatsApp.{" "}
-                <Link href="/privacy">Privacy notice</Link>
-              </span>
-            </label>
+            <p className="tb-fine">
+              We only use your number to share these topics and follow up on
+              WhatsApp. <Link href="/privacy">Privacy notice</Link>
+            </p>
             <button
               type="submit"
               className="button button-gold tb-submit"
@@ -376,22 +372,5 @@ function MyPack({
         Want Bagatata to help build one? Start a project request <Arrow />
       </Link>
     </div>
-  );
-}
-
-function LockIcon() {
-  return (
-    <svg
-      viewBox="0 0 16 16"
-      width="13"
-      height="13"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      aria-hidden="true"
-    >
-      <rect x="3" y="7" width="10" height="7" rx="2" />
-      <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
-    </svg>
   );
 }

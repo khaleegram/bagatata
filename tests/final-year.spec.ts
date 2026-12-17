@@ -13,9 +13,16 @@ test("final year form adapts to the selected service", async ({ page }) => {
   await expect(page.getByText("What do you want to build?")).toBeVisible();
   await expect(page.getByText("Web application")).toBeVisible();
   await page.locator("label.fyp-row", { hasText: "Research Projects" }).click();
-  await expect(page.getByText("Where do you need support?")).toBeVisible();
+  // Research has no sub-options.
+  await expect(page.getByText("Where are you with the project?")).toBeVisible();
   await expect(page.getByText("Web application")).toHaveCount(0);
   await expect(page.getByLabel("Full name")).toBeVisible();
+  await page
+    .locator("label.fyp-row", { hasText: "Project Documentation" })
+    .click();
+  await expect(page.getByText("What are you documenting?")).toBeVisible();
+  await expect(page.getByText("Mobile application")).toBeVisible();
+  await expect(page.getByPlaceholder("DD/MM/YYYY")).toBeVisible();
 });
 
 test("final year page has no horizontal overflow at 320px", async ({

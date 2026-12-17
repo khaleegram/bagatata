@@ -1,13 +1,7 @@
 import { allowInquiry } from "@/lib/contact";
 import { dbIsConfigured } from "@/lib/db";
 import { readJsonBody } from "@/lib/http";
-import {
-  claimPack,
-  claimTracks,
-  normalisePhone,
-  validPhone,
-  type ClaimTrack,
-} from "@/lib/topics";
+import { claimPack, normalisePhone, validPhone } from "@/lib/topics";
 
 export const runtime = "nodejs";
 
@@ -29,7 +23,6 @@ export async function POST(request: Request) {
   const name = typeof raw.name === "string" ? raw.name.trim() : "";
   const whatsapp = typeof raw.whatsapp === "string" ? raw.whatsapp.trim() : "";
   const packId = Number(raw.packId);
-  const track = raw.track as ClaimTrack;
   if (name.length < 2 || name.length > 100 || /[\r\n]/.test(name))
     return Response.json({ error: "Enter your full name." }, { status: 400 });
   if (!validPhone(whatsapp))
@@ -37,15 +30,8 @@ export async function POST(request: Request) {
       { error: "Enter a valid WhatsApp number." },
       { status: 400 },
     );
-  if (!claimTracks.includes(track))
-    return Response.json({ error: "Choose your department." }, { status: 400 });
   if (!Number.isInteger(packId))
     return Response.json({ error: "Choose a topic pack." }, { status: 400 });
-  if (raw.consent !== true && raw.consent !== "on")
-    return Response.json(
-      { error: "Please confirm the box to continue." },
-      { status: 400 },
-    );
   if (!allowInquiry(request.headers, `topic:${normalisePhone(whatsapp)}`))
     return Response.json(
       { error: "Too many attempts. Please try again in ten minutes." },
@@ -53,7 +39,7 @@ export async function POST(request: Request) {
     );
 
   try {
-    const result = await claimPack({ packId, name, whatsapp, track });
+    const result = await claimPack({ packId, name, whatsapp });
     if (result.ok) return Response.json({ claimed: true, pack: result.pack });
     if (result.reason === "taken")
       return Response.json(

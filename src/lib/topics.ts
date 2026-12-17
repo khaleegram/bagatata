@@ -3,13 +3,6 @@ import { randomInt } from "node:crypto";
 import { getDb } from "@/lib/db";
 import { topicPacks, type TopicPack } from "@/content/topic-packs";
 
-export type ClaimTrack = "Software Engineering" | "Cyber Security" | "Other";
-export const claimTracks: ClaimTrack[] = [
-  "Software Engineering",
-  "Cyber Security",
-  "Other",
-];
-
 export interface ClaimedPack {
   id: number;
   code: string;
@@ -82,7 +75,6 @@ export async function claimPack(input: {
   packId: number;
   name: string;
   whatsapp: string;
-  track: ClaimTrack;
 }): Promise<ClaimResult> {
   const pack = topicPacks.find((item) => item.id === input.packId);
   if (!pack) return { ok: false, reason: "unknown" };
@@ -103,7 +95,7 @@ export async function claimPack(input: {
           input.name,
           input.whatsapp,
           normalisePhone(input.whatsapp),
-          input.track,
+          pack.track === "cyber" ? "Cyber Security" : "Software Engineering",
         ],
       );
       return rows.length
