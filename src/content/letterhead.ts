@@ -21,7 +21,6 @@ export type LetterEdition = "dark" | "ivory";
 export interface LetterDraft {
   edition: LetterEdition;
   date: string;
-  reference: string;
   recipient: string;
   subject: string;
   salutation: string;
@@ -39,11 +38,10 @@ const SAMPLE_BODY = [
 ].join("\n\n");
 
 /** Starter letter shown until the founder writes or saves their own draft. */
-export function sampleLetterDraft(today: string, year: number): LetterDraft {
+export function sampleLetterDraft(today: string): LetterDraft {
   return {
     edition: "dark",
     date: today,
-    reference: `BTL/${year}/001`,
     recipient: "[Recipient Name]\n[Role]\n[Organisation]\n[Address]",
     subject: "Re: Building what *should exist.*",
     salutation: "Dear [Recipient Name],",
@@ -59,7 +57,6 @@ export function newLetterDraft(today: string): LetterDraft {
   return {
     edition: "dark",
     date: today,
-    reference: "",
     recipient: "",
     subject: "",
     salutation: "",

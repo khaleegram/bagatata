@@ -28,10 +28,10 @@ async function openWriter(page: Page) {
   await expect(page.locator("#site-splash")).toHaveCount(0, {
     timeout: 20_000,
   });
-  await expect(page.locator(".lw-sheet")).toBeVisible();
+  await expect(page.locator(".lw-page-sheet").first()).toBeVisible();
 }
 
-test("the letter writer is private and reachable from the admin tabs", async ({
+test("the letter writer is private and reachable from the admin sidebar", async ({
   page,
 }) => {
   await page.goto("/admin/letters");
@@ -45,19 +45,19 @@ test("the letter writer is private and reachable from the admin tabs", async ({
   await expect(
     page.getByRole("link", { name: "Letter writer" }),
   ).toHaveAttribute("aria-current", "page");
-  await expect(page.locator(".lw-sheet")).toBeVisible();
+  await expect(page.locator(".lw-page-sheet").first()).toBeVisible();
   await page.getByRole("button", { name: "Sign out" }).click();
   await expect(page).toHaveURL(/\/admin\/login/);
   await page.goto("/admin/letters");
   await expect(page).toHaveURL(/\/admin\/login/);
 });
 
-test("drafting updates the live A4 preview and survives reload", async ({
+test("drafting updates the formal A4 preview and survives reload", async ({
   page,
 }) => {
   await openWriter(page);
 
-  const preview = page.locator(".lw-sheet");
+  const preview = page.locator(".lw-page-sheet").first();
   // Letterhead facts
   await expect(preview).toContainText("Minister Hill · Zuba, Abuja");
   await expect(preview).toContainText("RC 9936491");
@@ -66,6 +66,22 @@ test("drafting updates the live A4 preview and survives reload", async ({
   await expect(page.getByLabel("Date")).not.toHaveValue("");
   // Sample letter is loaded first
   await expect(preview).toContainText("Building what should exist");
+  // No reference line; dated on the right; centred uppercase subject
+  await expect(page.getByLabel("Our reference")).toHaveCount(0);
+  await expect(preview).not.toContainText("Our ref");
+  await expect(preview.locator(".lw-to")).toHaveCount(0);
+  await expect(preview.locator(".lw-block-date")).toHaveCSS(
+    "text-align",
+    "right",
+  );
+  await expect(preview.locator(".lw-subject")).toHaveCSS(
+    "text-align",
+    "center",
+  );
+  await expect(preview.locator(".lw-subject")).toHaveCSS(
+    "text-transform",
+    "uppercase",
+  );
 
   await page
     .getByLabel("Recipient")
@@ -80,7 +96,7 @@ test("drafting updates the live A4 preview and survives reload", async ({
   await expect(preview.locator(".lw-subject .lw-accent")).toHaveText("gold");
   await expect(preview.locator(".lw-letter strong")).toHaveText("bold");
   await expect(preview.locator(".lw-signer-name")).toHaveText("Ada Lovelace");
-  await expect(page.locator(".lw-fit")).toHaveText("Fits one A4 page");
+  await expect(page.locator(".lw-fit")).toHaveText("1 A4 page");
 
   // Ivory edition switch
   await page.getByRole("button", { name: "Ivory" }).click();
@@ -88,25 +104,29 @@ test("drafting updates the live A4 preview and survives reload", async ({
 
   // Everything is restored from this browser after a reload
   await page.reload();
-  await expect(page.locator(".lw-sheet")).toBeVisible();
+  await expect(page.locator(".lw-page-sheet").first()).toBeVisible();
   await expect(page.getByLabel("Subject")).toHaveValue("Re: A *gold* subject");
   await expect(page.getByLabel("Signer name")).toHaveValue("Ada Lovelace");
-  await expect(page.locator(".lw-sheet")).toHaveAttribute(
+  await expect(page.locator(".lw-page-sheet").first()).toHaveAttribute(
     "data-edition",
     "ivory",
   );
-  await expect(page.locator(".lw-sheet")).toContainText("Ada Lovelace");
+  await expect(page.locator(".lw-page-sheet").first()).toContainText(
+    "Ada Lovelace",
+  );
 
   // New letter clears the fields; Use sample brings the starter back
   await page.getByRole("button", { name: "New letter" }).click();
   await expect(page.getByLabel("Subject")).toHaveValue("");
   await expect(page.getByLabel("Body")).toHaveValue("");
-  await expect(page.locator(".lw-sheet")).not.toContainText("Ada Lovelace");
+  await expect(page.locator(".lw-page-sheet").first()).not.toContainText(
+    "Ada Lovelace",
+  );
   await page.getByRole("button", { name: "Use sample" }).click();
   await expect(page.getByLabel("Subject")).toHaveValue(
     "Re: Building what *should exist.*",
   );
-  await expect(page.locator(".lw-sheet")).toContainText(
+  await expect(page.locator(".lw-page-sheet").first()).toContainText(
     "Building what should exist",
   );
 });
@@ -115,7 +135,7 @@ test("a signature upload sits above the name and can be removed", async ({
   page,
 }) => {
   await openWriter(page);
-  const preview = page.locator(".lw-sheet");
+  const preview = page.locator(".lw-page-sheet").first();
 
   await expect(preview.locator(".lw-signature")).toHaveCount(0);
   await expect(preview.locator(".lw-signature-space")).toBeVisible();
@@ -131,7 +151,9 @@ test("a signature upload sits above the name and can be removed", async ({
   await expect(signature).toHaveAttribute("role", "img");
   // Dark edition tints the mask with warm gold ink
   await expect(signature).toHaveCSS("background-color", "rgb(236, 210, 163)");
-  await expect(page.getByRole("button", { name: "Replace signature" })).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Replace signature" }),
+  ).toBeVisible();
 
   // Ivory edition switches the signature ink to dark
   await page.getByRole("button", { name: "Ivory" }).click();
@@ -139,22 +161,24 @@ test("a signature upload sits above the name and can be removed", async ({
 
   // It is remembered for the next letter
   await page.reload();
-  await expect(page.locator(".lw-sheet .lw-signature")).toBeVisible();
-  await expect(page.locator(".lw-sheet")).toHaveAttribute(
+  await expect(page.locator(".lw-page-sheet .lw-signature")).toBeVisible();
+  await expect(page.locator(".lw-page-sheet").first()).toHaveAttribute(
     "data-edition",
     "ivory",
   );
 
   // Removing returns to the clean space
   await page.getByRole("button", { name: "Remove · leave space" }).click();
-  await expect(page.locator(".lw-sheet .lw-signature")).toHaveCount(0);
-  await expect(page.locator(".lw-sheet .lw-signature-space")).toBeVisible();
+  await expect(page.locator(".lw-page-sheet .lw-signature")).toHaveCount(0);
+  await expect(page.locator(".lw-page-sheet .lw-signature-space")).toBeVisible();
   await page.reload();
-  await expect(page.locator(".lw-sheet .lw-signature")).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Add signature" })).toBeVisible();
+  await expect(page.locator(".lw-page-sheet .lw-signature")).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: "Add signature" }),
+  ).toBeVisible();
 });
 
-test("printing produces exactly one A4 page with only the letterhead", async ({
+test("printing produces one A4 sheet for a one-page letter", async ({
   page,
 }) => {
   await openWriter(page);
@@ -162,7 +186,7 @@ test("printing produces exactly one A4 page with only the letterhead", async ({
 
   await page.emulateMedia({ media: "print" });
   const printLayout = await page.evaluate(() => {
-    const sheet = document.querySelector<HTMLElement>(".lw-sheet")!;
+    const sheet = document.querySelector<HTMLElement>(".lw-page-sheet")!;
     const rect = sheet.getBoundingClientRect();
     return {
       widthMm: Math.round((rect.width * 25.4) / 96),
@@ -195,17 +219,51 @@ test("printing produces exactly one A4 page with only the letterhead", async ({
   expect(raw).toContain("/Count 1");
 });
 
-test("a letter longer than one page shows a warning", async ({ page }) => {
+test("long letters flow onto continuation pages instead of clipping", async ({
+  page,
+}) => {
   await openWriter(page);
-  await expect(page.locator(".lw-fit")).toHaveText("Fits one A4 page");
+  const sheets = page.locator(".lw-page-sheet");
+  await expect(page.locator(".lw-fit")).toHaveText("1 A4 page");
+
   await page
     .getByLabel("Body")
-    .fill("This paragraph is much too long for a single letterhead page. ".repeat(160));
+    .fill(
+      "This paragraph is much too long for a single letterhead page. ".repeat(
+        160,
+      ),
+    );
+
+  // Never a "too long" warning — the letter paginates.
   await expect(page.locator(".lw-fit")).toHaveText(
-    "Too long — clipped when printed",
+    /^([2-9]|\d{2,}) A4 pages$/,
   );
+  const count = await sheets.count();
+  expect(count).toBeGreaterThan(1);
+  await expect(page.locator(".lw-fit")).toHaveText(`${count} A4 pages`);
+  await expect(page.getByText("Too long")).toHaveCount(0);
+
+  // Page 1 keeps the full masthead; page 2+ use the continuation masthead.
+  await expect(sheets.first().locator(".lw-head")).toBeVisible();
+  await expect(sheets.first().locator(".lw-cont-meta")).toHaveCount(0);
+  await expect(sheets.nth(1).locator(".lw-cont-meta")).toContainText(
+    `Page 2 of ${count}`,
+  );
+  await expect(sheets.last()).toContainText("Sincerely");
+  await expect(sheets.last()).toContainText(
+    "Founder, Bagatata Technologies Limited",
+  );
+
+  // The printed PDF has exactly one page per preview sheet.
+  const pdf = await page.pdf({
+    printBackground: true,
+    preferCSSPageSize: true,
+  });
+  expect(pdf.toString("latin1")).toContain(`/Count ${count}`);
+
   await page.getByRole("button", { name: "New letter" }).click();
-  await expect(page.locator(".lw-fit")).toHaveText("Fits one A4 page");
+  await expect(page.locator(".lw-fit")).toHaveText("1 A4 page");
+  await expect(page.locator(".lw-page-sheet")).toHaveCount(1);
 });
 
 test("the letter writer has no horizontal overflow at 320, 390 and 768", async ({
@@ -217,7 +275,7 @@ test("the letter writer has no horizontal overflow at 320, 390 and 768", async (
     await page.waitForTimeout(300);
     const layout = await page.evaluate(() => {
       const sheet = document
-        .querySelector(".lw-sheet")!
+        .querySelector(".lw-page-sheet")!
         .getBoundingClientRect();
       return {
         overflow: document.documentElement.scrollWidth > window.innerWidth,

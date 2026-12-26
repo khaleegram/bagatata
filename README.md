@@ -53,7 +53,7 @@ Cards retain the original order and wide / wide / paired composition. Visuals an
 
 ## Brand stationery
 
-- `/admin/letters` — the **Letter writer** (in the admin sidebar): draft a letter on the Bagatata letterhead, add your signature PNG (tinted gold on Dark / dark ink on Ivory, remembered in this browser), see a live A4 preview with a one-page fit check, then print or save a single-page A4 PDF. Drafts stay in the browser (`localStorage`); no database is involved. Covered by `tests/letters.spec.ts` (`pnpm test:db`).
+- `/admin/letters` — the **Letter writer** (in the admin sidebar): formal letter layout (date right, recipient block, centred uppercase subject, no reference line), draft on the Bagatata letterhead, add your signature PNG (tinted gold on Dark / dark ink on Ivory, remembered in this browser), see a live A4 preview that paginates long letters onto continuation pages (`Page 2 of N`), then print or save an A4 PDF. Drafts stay in the browser (`localStorage`); no database is involved. Covered by `tests/letters.spec.ts` (`pnpm test:db`).
 - `letterhead/`: self-contained standalone letterhead in the site's dark-gold design language — Dark signature and Ivory print editions, editable sample letter, blank A4 PDFs, 300 DPI PNG backgrounds for Word/Google Docs, and automated checks. Open `letterhead/index.html`; usage, formatting rules (`*gold*`, `**bold**`), contact configuration (public email/phone remain blank until confirmed) and re-export commands are in `letterhead/README.md`. Stationery address: Minister Hill, Zuba, Abuja (founder-supplied).
 
 ## Configuration and contact delivery

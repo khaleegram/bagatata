@@ -255,12 +255,8 @@
         text-align: center;
         text-wrap: balance;
       }
-      .hint .warn {
-        display: none;
-        color: #f0b37e;
-      }
-      html[data-overflow="true"] .hint .warn {
-        display: inline;
+      .hint .fit-note {
+        color: var(--gold);
       }
 
       /* ---------- Desk & sheet ---------- */
@@ -475,6 +471,41 @@
         opacity: 0.9;
       }
 
+      /* When a letter still runs past one page after gentle shrinking, the
+         sheet grows and shows page boundaries instead of clipping. */
+      .page-guides {
+        display: none;
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        background-image: linear-gradient(
+          180deg,
+          transparent 0,
+          transparent calc(297mm - 0.35mm),
+          var(--rule-mid) calc(297mm - 0.35mm),
+          var(--rule-mid) 297mm,
+          transparent 297mm
+        );
+        background-size: 100% 297mm;
+        background-repeat: repeat-y;
+      }
+      html[data-overflow="true"] .page-guides {
+        display: block;
+      }
+      html[data-overflow="true"] .sheet {
+        height: auto;
+        min-height: 297mm;
+      }
+      html[data-overflow="true"] .letter {
+        flex: 1 0 auto;
+        overflow: visible;
+      }
+      html[data-overflow="true"] .corner-bl,
+      html[data-overflow="true"] .corner-br {
+        display: none;
+      }
+
       /* ---------- Masthead ---------- */
       .lh-header {
         position: relative;
@@ -660,46 +691,39 @@
         color: var(--paper);
         font-weight: 600;
       }
-      .letter-meta {
-        display: flex;
-        justify-content: space-between;
-        gap: 8mm;
-        margin: 0 0 7.2mm;
-        color: var(--faint);
-        font: 500 6.6pt/1.4 var(--font-mono);
-        letter-spacing: 0.125em;
-        text-transform: uppercase;
+      .letter > .letter-date-row {
+        margin: 0 0 5.8mm;
+        text-align: right;
       }
-      .recipient {
+      .letter-date {
+        color: var(--muted);
+        font-size: 9.8pt;
+        line-height: 1.4;
+      }
+      .letter > .recipient {
         margin: 0 0 6.4mm;
-        font-size: 9.4pt;
+        font-size: 9.8pt;
         line-height: 1.52;
-      }
-      .to-label {
-        display: flex;
-        align-items: center;
-        gap: 1.6mm;
-        margin-bottom: 1.7mm;
-        color: var(--gold-label);
-        font: 500 6.2pt/1 var(--font-mono);
-        letter-spacing: 0.165em;
-        text-transform: uppercase;
       }
       .recipient .recipient-line {
         margin: 0;
       }
       .subject {
-        margin: 0 0 5.8mm;
+        max-width: 168mm;
+        margin: 0 auto 5.8mm;
         color: var(--paper);
-        font: 700 14pt/1.28 var(--font-display);
-        letter-spacing: -0.018em;
+        font: 700 11.6pt/1.32 var(--font-display);
+        letter-spacing: 0.016em;
+        text-align: center;
+        text-transform: uppercase;
         text-wrap: balance;
       }
       .subject .accent {
         color: var(--gold-label);
       }
-      .signoff {
+      .letter > .signoff {
         margin-top: 7.4mm;
+        margin-bottom: 0;
       }
       .signoff p {
         margin: 0;
@@ -817,6 +841,23 @@
           margin: 0 !important;
           border-radius: 0 !important;
         }
+        /* Multi-page letters flow naturally across A4 sheets when printed. */
+        html[data-overflow="true"],
+        html[data-overflow="true"] body {
+          height: auto !important;
+          overflow: visible !important;
+        }
+        html[data-overflow="true"] .sheet-fit {
+          height: auto !important;
+        }
+        html[data-overflow="true"] .sheet {
+          height: auto !important;
+          min-height: 297mm !important;
+          overflow: visible !important;
+        }
+        .page-guides {
+          display: none !important;
+        }
         .letter:focus-visible {
           outline: none;
         }
@@ -893,8 +934,8 @@
       </div>
       <p class="hint">
         Click the letter to edit · Edits stay in this browser ·
-        <span class="warn">Letter is longer than one page — it will be clipped when printed. </span>
-        Print → A4 → 100% → Save as PDF
+        <span class="fit-note" id="fit-note">1 A4 page</span> · Print → A4 →
+        100% → Save as PDF
       </p>
     </div>
 
@@ -925,6 +966,7 @@
           <span class="corner corner-tr" aria-hidden="true"></span>
           <span class="corner corner-bl" aria-hidden="true"></span>
           <span class="corner corner-br" aria-hidden="true"></span>
+          <div class="page-guides" aria-hidden="true"></div>
 
           <!-- Masthead -->
           <header class="lh-header">
@@ -971,13 +1013,11 @@
             spellcheck="false"
             aria-label="Letter body — click to edit"
           >
-            <div class="letter-meta">
+            <div class="letter-date-row">
               <span class="letter-date">26 December 2026</span>
-              <span class="letter-ref">Our ref: BTL/2026/001</span>
             </div>
 
             <div class="recipient">
-              <span class="to-label">To</span>
               <div class="recipient-line"><span data-ph="[Recipient Name]">[Recipient Name]</span></div>
               <div class="recipient-line"><span data-ph="[Role]">[Role]</span></div>
               <div class="recipient-line"><span data-ph="[Organisation]">[Organisation]</span></div>
@@ -1134,15 +1174,43 @@
               );
             });
           if (persist) write(KEYS.mode, root.dataset.mode);
-          checkOverflow();
+          fitLetter();
         }
 
-        /* Keep the one-page letter honest on screen */
-        function checkOverflow() {
-          var overflowing =
-            root.dataset.mode !== "blank" &&
-            letter.scrollHeight > letter.clientHeight + 2;
-          root.dataset.overflow = overflowing ? "true" : "false";
+        /* Long letters shrink slightly first; if they still run past one page
+           they flow onto extra pages (page guides) and print across them. */
+        function fitLetter() {
+          /* Always measure against the fixed single-page sheet. */
+          root.dataset.overflow = "false";
+          letter.style.fontSize = "";
+          letter.style.lineHeight = "";
+          var fitNote = document.getElementById("fit-note");
+          if (root.dataset.mode === "blank") {
+            if (fitNote) fitNote.textContent = "1 A4 page";
+            fit();
+            return;
+          }
+          var size = 10.7;
+          var leading = 1.64;
+          var steps = 0;
+          while (letter.scrollHeight > letter.clientHeight + 1 && steps < 8) {
+            steps += 1;
+            size = Math.round((size - 0.15) * 100) / 100;
+            leading = Math.round((leading - 0.01) * 100) / 100;
+            letter.style.fontSize = size + "pt";
+            letter.style.lineHeight = String(leading);
+          }
+          root.dataset.overflow =
+            letter.scrollHeight > letter.clientHeight + 1 ? "true" : "false";
+          fit();
+          var pages = Math.max(
+            1,
+            Math.ceil((sheet.offsetHeight - 2) / 1122.52),
+          );
+          if (fitNote) {
+            fitNote.textContent =
+              pages === 1 ? "1 A4 page" : pages + " A4 pages";
+          }
         }
 
         /* Fit the A4 sheet to small screens (screen only; print resets) */
@@ -1189,7 +1257,7 @@
         /* Autosave the edited letter in this browser only */
         letter.addEventListener("input", function () {
           write(KEYS.body, letter.innerHTML);
-          checkOverflow();
+          fitLetter();
         });
 
         /* Toolbar actions */
@@ -1201,13 +1269,13 @@
           } else if (target.dataset.setMode) {
             applyMode(target.dataset.setMode, true);
           } else if (target.dataset.action === "print") {
-            checkOverflow();
+            fitLetter();
             window.print();
           } else if (target.dataset.action === "reset") {
             letter.innerHTML = sampleMarkup;
             remove(KEYS.body);
             applyMode("sample", true);
-            checkOverflow();
+            fitLetter();
           }
         });
 
@@ -1220,15 +1288,15 @@
         if (savedBody) letter.innerHTML = savedBody;
 
         window.addEventListener("resize", fit);
-        window.addEventListener("beforeprint", checkOverflow);
+        window.addEventListener("beforeprint", fitLetter);
         if (document.fonts && document.fonts.ready) {
           document.fonts.ready.then(function () {
             fit();
-            checkOverflow();
+            fitLetter();
           });
         }
         fit();
-        checkOverflow();
+        fitLetter();
       })();
     </script>
   </body>

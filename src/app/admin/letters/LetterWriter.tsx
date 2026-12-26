@@ -8,6 +8,7 @@ import {
   useState,
   type ChangeEvent,
   type CSSProperties,
+  type ReactNode,
 } from "react";
 import {
   letterheadFacts,
@@ -19,7 +20,9 @@ import {
 import {
   formatLetterDate,
   letterLines,
+  paginateBlocks,
   parseInline,
+  splitLongText,
   splitParagraphs,
 } from "@/lib/letter-format";
 import { createSignatureMask } from "@/lib/signature-mask";
@@ -27,15 +30,32 @@ import { createSignatureMask } from "@/lib/signature-mask";
 const DRAFT_KEY = "bagatata-letter-draft-v1";
 const SIGNATURE_KEY = "bagatata-letter-signature-v1";
 
-/** A4 at 96 CSS px/in — mirrors the 210mm × 297mm sheet in letters.css. */
+/** A4 at 96 CSS px/in — mirrors the 210mm × 297mm sheets in letters.css. */
 const SHEET_WIDTH = (210 / 25.4) * 96;
 const SHEET_HEIGHT = (297 / 25.4) * 96;
+const PAGE_GAP = 24;
 
 /** Identical on server and client so hydration stays calm; replaced on mount. */
-const SSR_DRAFT: LetterDraft = {
-  ...sampleLetterDraft("", 2026),
-  reference: "",
-};
+const SSR_DRAFT: LetterDraft = sampleLetterDraft("");
+
+type BlockKind =
+  | "date"
+  | "recipient"
+  | "subject"
+  | "salutation"
+  | "paragraph"
+  | "signoff";
+
+interface FlowBlock {
+  key: string;
+  kind: BlockKind;
+  node: ReactNode;
+}
+
+interface PageLayout {
+  count: number;
+  pages: number[][];
+}
 
 function readSavedDraft(fallback: LetterDraft): LetterDraft {
   try {
@@ -49,7 +69,6 @@ function readSavedDraft(fallback: LetterDraft): LetterDraft {
     return {
       edition: record.edition === "ivory" ? "ivory" : "dark",
       date: text("date", fallback.date),
-      reference: text("reference", fallback.reference),
       recipient: text("recipient", fallback.recipient),
       subject: text("subject", fallback.subject),
       salutation: text("salutation", fallback.salutation),
@@ -65,12 +84,191 @@ function readSavedDraft(fallback: LetterDraft): LetterDraft {
 
 function Spark() {
   return (
-    <svg className="lw-spark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <svg
+      className="lw-spark"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+    >
       <path
         d="M12 1.4c.95 6.25 4.35 9.65 10.6 10.6-6.25.95-9.65 4.35-10.6 10.6C11.05 16.35 7.65 12.95 1.4 12 7.65 11.05 11.05 7.65 12 1.4Z"
         fill="currentColor"
       />
     </svg>
+  );
+}
+
+function SheetBackdrop() {
+  return (
+    <>
+      <div className="lw-bg" aria-hidden="true">
+        <div className="lw-bg-glow" />
+        <div className="lw-bg-grid" />
+        <div className="lw-bg-orbit lw-bg-orbit-1" />
+        <div className="lw-bg-orbit lw-bg-orbit-2" />
+        <div className="lw-bg-bottom" />
+        <div className="lw-bg-grain" />
+        <div className="lw-watermark">
+          <svg viewBox="0 0 400 400" fill="none">
+            <ellipse
+              cx="200"
+              cy="200"
+              rx="194"
+              ry="86"
+              transform="rotate(-27 200 200)"
+              stroke="currentColor"
+              strokeWidth="0.7"
+            />
+            <ellipse
+              cx="200"
+              cy="200"
+              rx="186"
+              ry="74"
+              transform="rotate(38 200 200)"
+              stroke="currentColor"
+              strokeWidth="0.55"
+              strokeDasharray="1.2 5"
+            />
+            <ellipse
+              cx="200"
+              cy="200"
+              rx="160"
+              ry="160"
+              stroke="currentColor"
+              strokeWidth="0.45"
+            />
+            <circle cx="70" cy="292" r="2.4" fill="currentColor" />
+            <circle cx="341" cy="131" r="2" fill="currentColor" />
+          </svg>
+          <Image
+            src="/brand/ribbon-b-primary.png"
+            alt=""
+            width={1254}
+            height={1254}
+            sizes="320px"
+            loading="eager"
+          />
+        </div>
+      </div>
+
+      <span className="lw-corner lw-corner-tl" aria-hidden="true" />
+      <span className="lw-corner lw-corner-tr" aria-hidden="true" />
+      <span className="lw-corner lw-corner-bl" aria-hidden="true" />
+      <span className="lw-corner lw-corner-br" aria-hidden="true" />
+    </>
+  );
+}
+
+function SheetMasthead() {
+  return (
+    <>
+      <header className="lw-head">
+        <div className="lw-lockup">
+          <span className="lw-mark-wrap">
+            <span className="lw-mark">
+              <Image
+                src="/brand/ribbon-b-primary.png"
+                alt="Bagatata ribbon B mark"
+                width={1254}
+                height={1254}
+                sizes="64px"
+                loading="eager"
+              />
+            </span>
+          </span>
+          <span className="lw-brand-type">
+            <span className="lw-brand-name">
+              {letterheadFacts.brand.toUpperCase()}
+            </span>
+            <span className="lw-brand-sub">Technologies Limited</span>
+          </span>
+        </div>
+        <div className="lw-meta">
+          <span className="lw-meta-line">
+            <span className="lw-meta-dot" aria-hidden="true" />
+            {letterheadFacts.headerLocation}
+          </span>
+          <span className="lw-meta-line">
+            Est. {letterheadFacts.established} · {letterheadFacts.registration}
+          </span>
+        </div>
+      </header>
+
+      <div className="lw-masthead" aria-hidden="true">
+        <div className="lw-rule" />
+        <div className="lw-scale" />
+      </div>
+
+      <div className="lw-doc-label" aria-hidden="true">
+        <span>
+          <Spark />
+          Correspondence
+        </span>
+        <span>{letterheadFacts.descriptor}</span>
+      </div>
+    </>
+  );
+}
+
+function ContinuationMasthead({
+  pageNumber,
+  pageCount,
+}: {
+  pageNumber: number;
+  pageCount: number;
+}) {
+  return (
+    <>
+      <header className="lw-cont-head">
+        <span className="lw-cont-brand">
+          <span className="lw-mark-wrap lw-cont-mark-wrap">
+            <span className="lw-mark lw-cont-mark">
+              <Image
+                src="/brand/ribbon-b-primary.png"
+                alt=""
+                width={1254}
+                height={1254}
+                sizes="32px"
+                loading="eager"
+              />
+            </span>
+          </span>
+          <span className="lw-cont-name">
+            {letterheadFacts.brand.toUpperCase()}
+          </span>
+        </span>
+        <span className="lw-cont-meta">
+          {letterheadFacts.legalName} · Page {pageNumber} of {pageCount}
+        </span>
+      </header>
+      <div className="lw-cont-rule" aria-hidden="true" />
+    </>
+  );
+}
+
+function SheetFooter({ contactLine }: { contactLine: string }) {
+  return (
+    <footer className="lw-foot">
+      <div className="lw-foot-rule" aria-hidden="true" />
+      <div className="lw-foot-row">
+        <div>
+          <div className="lw-foot-legal">{letterheadFacts.legalName}</div>
+          <div className="lw-foot-fine">
+            {letterheadFacts.registration} · {letterheadFacts.address}
+          </div>
+        </div>
+        <div className="lw-foot-right">
+          <div className="lw-foot-tag">
+            <Spark />
+            <span>
+              {letterheadFacts.taglineLead}{" "}
+              <span className="lw-accent">{letterheadFacts.taglineAccent}</span>
+            </span>
+          </div>
+          {contactLine && <div className="lw-foot-contact">{contactLine}</div>}
+        </div>
+      </div>
+    </footer>
   );
 }
 
@@ -89,11 +287,13 @@ export function LetterWriter({
     "Drafts and signature stay in this browser",
   );
   const [sigError, setSigError] = useState("");
-  const [overflowing, setOverflowing] = useState(false);
   const [scale, setScale] = useState(0.7);
+  const [layout, setLayout] = useState<PageLayout | null>(null);
 
   const stageRef = useRef<HTMLDivElement>(null);
-  const letterRef = useRef<HTMLDivElement>(null);
+  const measureRef = useRef<HTMLDivElement>(null);
+  const capFirstRef = useRef<HTMLDivElement>(null);
+  const capNextRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   /* Restore the saved draft + signature once we're in the browser. */
@@ -102,7 +302,7 @@ export function LetterWriter({
       const now = new Date();
       const todayText = formatLetterDate(now);
       setToday(todayText);
-      setDraft(readSavedDraft(sampleLetterDraft(todayText, now.getFullYear())));
+      setDraft(readSavedDraft(sampleLetterDraft(todayText)));
 
       try {
         const savedSignature = window.localStorage.getItem(SIGNATURE_KEY);
@@ -119,42 +319,6 @@ export function LetterWriter({
     });
     return () => window.cancelAnimationFrame(frame);
   }, []);
-
-  /* Fit the A4 preview inside the preview column and the viewport. */
-  useEffect(() => {
-    const stage = stageRef.current;
-    const column = stage?.parentElement;
-    if (!stage || !column) return;
-    const update = () => {
-      const availableWidth = column.clientWidth;
-      if (!availableWidth) return;
-      const byWidth = availableWidth / SHEET_WIDTH;
-      const byHeight = (window.innerHeight - 190) / SHEET_HEIGHT;
-      const next = Math.min(1, Math.max(0.2, Math.min(byWidth, byHeight)));
-      setScale(Number(next.toFixed(4)));
-    };
-    update();
-    const observer = new ResizeObserver(update);
-    observer.observe(column);
-    window.addEventListener("resize", update);
-    if (document.fonts) document.fonts.ready.then(update).catch(() => {});
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", update);
-    };
-  }, []);
-
-  /* One-page check: does the letter overflow the printable body area? */
-  useEffect(() => {
-    const element = letterRef.current;
-    if (!element) return;
-    const check = () =>
-      setOverflowing(element.scrollHeight > element.clientHeight + 2);
-    check();
-    const frame = window.requestAnimationFrame(check);
-    if (document.fonts) document.fonts.ready.then(check).catch(() => {});
-    return () => window.cancelAnimationFrame(frame);
-  }, [draft, signature, loaded]);
 
   function applyDraft(next: LetterDraft) {
     setDraft(next);
@@ -181,10 +345,7 @@ export function LetterWriter({
   function loadSample() {
     const now = new Date();
     applyDraft({
-      ...sampleLetterDraft(
-        today || formatLetterDate(now),
-        now.getFullYear(),
-      ),
+      ...sampleLetterDraft(today || formatLetterDate(now)),
       edition: draft.edition,
     });
   }
@@ -246,15 +407,210 @@ export function LetterWriter({
     () => letterLines(draft.recipient),
     [draft.recipient],
   );
-  const paragraphs = useMemo(() => splitParagraphs(draft.body), [draft.body]);
+  const paragraphChunks = useMemo(
+    () =>
+      splitParagraphs(draft.body).flatMap((paragraph) =>
+        splitLongText(paragraph),
+      ),
+    [draft.body],
+  );
   const contactLine = useMemo(
     () => [email, website].filter(Boolean).join("  ·  "),
     [email, website],
   );
   const hasSignature = signature.length > 0;
-  const signatureStyle = {
-    "--lw-sig": `url("${signature}")`,
-  } as CSSProperties;
+  const signatureStyle = useMemo(
+    () => ({ "--lw-sig": `url("${signature}")` }) as CSSProperties,
+    [signature],
+  );
+
+  /* Formal letter flow: date → recipient → centred subject → salutation →
+     body paragraphs → sign-off. Each block is measured and packed onto A4
+     pages so long letters continue cleanly instead of being clipped. */
+  const blocks = useMemo<FlowBlock[]>(() => {
+    const list: FlowBlock[] = [];
+
+    if (draft.date.trim()) {
+      list.push({
+        key: "date",
+        kind: "date",
+        node: <span className="lw-date">{draft.date}</span>,
+      });
+    }
+
+    if (recipientLines.length > 0) {
+      list.push({
+        key: "recipient",
+        kind: "recipient",
+        node: (
+          <div className="lw-recipient">
+            {recipientLines.map((line, index) => (
+              <div key={`${index}-${line}`}>{line}</div>
+            ))}
+          </div>
+        ),
+      });
+    }
+
+    if (draft.subject.trim()) {
+      list.push({
+        key: "subject",
+        kind: "subject",
+        node: (
+          <h2 className="lw-subject">
+            {parseInline(draft.subject, "*").map((segment, index) =>
+              segment.mark ? (
+                <span className="lw-accent" key={index}>
+                  {segment.text}
+                </span>
+              ) : (
+                <span key={index}>{segment.text}</span>
+              ),
+            )}
+          </h2>
+        ),
+      });
+    }
+
+    if (draft.salutation.trim()) {
+      list.push({
+        key: "salutation",
+        kind: "salutation",
+        node: <p>{draft.salutation}</p>,
+      });
+    }
+
+    paragraphChunks.forEach((paragraph, index) => {
+      list.push({
+        key: `paragraph-${index}`,
+        kind: "paragraph",
+        node: (
+          <p>
+            {parseInline(paragraph, "**").map((segment, segIndex) =>
+              segment.mark ? (
+                <strong key={segIndex}>{segment.text}</strong>
+              ) : (
+                <span key={segIndex}>{segment.text}</span>
+              ),
+            )}
+          </p>
+        ),
+      });
+    });
+
+    if (
+      draft.closing.trim() ||
+      hasSignature ||
+      draft.signerName.trim() ||
+      draft.signerRole.trim()
+    ) {
+      list.push({
+        key: "signoff",
+        kind: "signoff",
+        node: (
+          <div className="lw-signoff">
+            {draft.closing.trim() && <p>{draft.closing}</p>}
+            {hasSignature ? (
+              <div className="lw-signature-slot">
+                <span
+                  className="lw-signature"
+                  role="img"
+                  aria-label="Signature"
+                  style={signatureStyle}
+                />
+              </div>
+            ) : (
+              <div className="lw-signature-space" aria-hidden="true" />
+            )}
+            {draft.signerName.trim() && (
+              <p className="lw-signer-name">{draft.signerName}</p>
+            )}
+            {draft.signerRole.trim() && (
+              <p className="lw-signer-role">{draft.signerRole}</p>
+            )}
+          </div>
+        ),
+      });
+    }
+
+    return list;
+  }, [draft, recipientLines, paragraphChunks, hasSignature, signatureStyle]);
+
+  const pageIndices =
+    layout && layout.count === blocks.length
+      ? layout.pages
+      : [blocks.map((_, index) => index)];
+  const pageCount = Math.max(1, pageIndices.length);
+  const stageHeight =
+    pageCount * SHEET_HEIGHT + (pageCount - 1) * PAGE_GAP;
+
+  /* Measure blocks with the real sheet typography and pack them into pages. */
+  useEffect(() => {
+    if (!loaded) return;
+
+    const measureAndPaginate = () => {
+      const firstProbe = capFirstRef.current;
+      const nextProbe = capNextRef.current;
+      const measurer = measureRef.current;
+      if (!firstProbe || !nextProbe || !measurer) return;
+      const firstCapacity = firstProbe.clientHeight;
+      const nextCapacity = nextProbe.clientHeight;
+      if (firstCapacity <= 0 || nextCapacity <= 0) return;
+      const heights = Array.from(measurer.children).map(
+        (child) => (child as HTMLElement).offsetHeight,
+      );
+      const pages = paginateBlocks(heights, firstCapacity, nextCapacity);
+      setLayout((previous) => {
+        if (
+          previous &&
+          previous.count === heights.length &&
+          previous.pages.length === pages.length &&
+          previous.pages.every(
+            (page, pageIndex) =>
+              page.length === pages[pageIndex].length &&
+              page.every((value, index) => value === pages[pageIndex][index]),
+          )
+        ) {
+          return previous;
+        }
+        return { count: heights.length, pages };
+      });
+    };
+
+    measureAndPaginate();
+    const frame = window.requestAnimationFrame(measureAndPaginate);
+    if (document.fonts) {
+      document.fonts.ready.then(measureAndPaginate).catch(() => {});
+    }
+    return () => window.cancelAnimationFrame(frame);
+  }, [blocks, loaded, draft.edition, contactLine, signature]);
+
+  /* Fit the A4 preview inside the preview column and the viewport. */
+  useEffect(() => {
+    const stage = stageRef.current;
+    const column = stage?.parentElement;
+    if (!stage || !column) return;
+    const update = () => {
+      const availableWidth = column.clientWidth;
+      if (!availableWidth) return;
+      const byWidth = availableWidth / SHEET_WIDTH;
+      const byHeight =
+        pageCount === 1
+          ? Math.max(0.35, (window.innerHeight - 190) / SHEET_HEIGHT)
+          : 1;
+      const next = Math.min(1, Math.max(0.2, Math.min(byWidth, byHeight)));
+      setScale(Number(next.toFixed(4)));
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(column);
+    window.addEventListener("resize", update);
+    if (document.fonts) document.fonts.ready.then(update).catch(() => {});
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, [pageCount]);
 
   return (
     <div className="lw">
@@ -312,33 +668,19 @@ export function LetterWriter({
             <span className="lw-num" aria-hidden="true">
               1
             </span>
-            Recipient &amp; reference
+            Recipient &amp; date
           </legend>
-          <div className="lw-grid-2">
-            <div className="lw-field">
-              <label htmlFor="lw-date">Date</label>
-              <input
-                id="lw-date"
-                type="text"
-                value={draft.date}
-                onChange={(event) => updateField("date", event.target.value)}
-                placeholder="26 December 2026"
-                maxLength={40}
-              />
-            </div>
-            <div className="lw-field">
-              <label htmlFor="lw-reference">Our reference</label>
-              <input
-                id="lw-reference"
-                type="text"
-                value={draft.reference}
-                onChange={(event) =>
-                  updateField("reference", event.target.value)
-                }
-                placeholder="BTL/2026/001"
-                maxLength={40}
-              />
-            </div>
+
+          <div className="lw-field">
+            <label htmlFor="lw-date">Date</label>
+            <input
+              id="lw-date"
+              type="text"
+              value={draft.date}
+              onChange={(event) => updateField("date", event.target.value)}
+              placeholder="26 December 2026"
+              maxLength={40}
+            />
           </div>
 
           <div className="lw-field">
@@ -359,7 +701,8 @@ export function LetterWriter({
           <div className="lw-field">
             <label htmlFor="lw-subject">Subject</label>
             <p className="lw-hint" id="lw-subject-hint">
-              Wrap words in single *asterisks* to print them in gold.
+              Printed centred in capitals. Wrap words in *asterisks* for the
+              gold accent.
             </p>
             <input
               id="lw-subject"
@@ -398,7 +741,7 @@ export function LetterWriter({
             <label htmlFor="lw-body">Body</label>
             <p className="lw-hint" id="lw-body-hint">
               Blank line starts a new paragraph. Wrap words in **double
-              asterisks** for bold.
+              asterisks** for bold. Long letters continue onto extra pages.
             </p>
             <textarea
               id="lw-body"
@@ -522,13 +865,8 @@ export function LetterWriter({
             <span className="lw-preview-dot" aria-hidden="true" />
             Live preview
           </span>
-          <span
-            className={`lw-fit${overflowing ? " is-over" : ""}`}
-            role="status"
-          >
-            {overflowing
-              ? "Too long — clipped when printed"
-              : "Fits one A4 page"}
+          <span className="lw-fit" role="status">
+            {pageCount === 1 ? "1 A4 page" : `${pageCount} A4 pages`}
           </span>
         </div>
 
@@ -537,224 +875,85 @@ export function LetterWriter({
             className="lw-stage-inner"
             style={{
               width: Math.round(SHEET_WIDTH * scale),
-              height: Math.round(SHEET_HEIGHT * scale),
+              height: Math.round(stageHeight * scale),
             }}
           >
-            <article
-              className="lw-sheet"
-              data-edition={draft.edition}
-              aria-label="Letter preview — this is exactly what prints"
-              style={{ transform: `scale(${scale})` }}
+            <div
+              className="lw-pages"
+              style={{
+                width: SHEET_WIDTH,
+                transform: `scale(${scale})`,
+              }}
             >
-              <div className="lw-bg" aria-hidden="true">
-                <div className="lw-bg-glow" />
-                <div className="lw-bg-grid" />
-                <div className="lw-bg-orbit lw-bg-orbit-1" />
-                <div className="lw-bg-orbit lw-bg-orbit-2" />
-                <div className="lw-bg-bottom" />
-                <div className="lw-bg-grain" />
-                <div className="lw-watermark">
-                  <svg viewBox="0 0 400 400" fill="none">
-                    <ellipse
-                      cx="200"
-                      cy="200"
-                      rx="194"
-                      ry="86"
-                      transform="rotate(-27 200 200)"
-                      stroke="currentColor"
-                      strokeWidth="0.7"
-                    />
-                    <ellipse
-                      cx="200"
-                      cy="200"
-                      rx="186"
-                      ry="74"
-                      transform="rotate(38 200 200)"
-                      stroke="currentColor"
-                      strokeWidth="0.55"
-                      strokeDasharray="1.2 5"
-                    />
-                    <ellipse
-                      cx="200"
-                      cy="200"
-                      rx="160"
-                      ry="160"
-                      stroke="currentColor"
-                      strokeWidth="0.45"
-                    />
-                    <circle cx="70" cy="292" r="2.4" fill="currentColor" />
-                    <circle cx="341" cy="131" r="2" fill="currentColor" />
-                  </svg>
-                  <Image
-                    src="/brand/ribbon-b-primary.png"
-                    alt=""
-                    width={1254}
-                    height={1254}
-                    sizes="320px"
-                    loading="eager"
-                  />
-                </div>
-              </div>
-
-              <span className="lw-corner lw-corner-tl" aria-hidden="true" />
-              <span className="lw-corner lw-corner-tr" aria-hidden="true" />
-              <span className="lw-corner lw-corner-bl" aria-hidden="true" />
-              <span className="lw-corner lw-corner-br" aria-hidden="true" />
-
-              <header className="lw-head">
-                <div className="lw-lockup">
-                  <span className="lw-mark-wrap">
-                    <span className="lw-mark">
-                      <Image
-                        src="/brand/ribbon-b-primary.png"
-                        alt="Bagatata ribbon B mark"
-                        width={1254}
-                        height={1254}
-                        sizes="64px"
-                        loading="eager"
+              {pageIndices.map((indices, pageIndex) => {
+                const pageNumber = pageIndex + 1;
+                return (
+                  <article
+                    key={pageNumber}
+                    className="lw-sheet lw-page-sheet"
+                    data-edition={draft.edition}
+                    aria-label={`Letter preview — page ${pageNumber} of ${pageCount}`}
+                  >
+                    <SheetBackdrop />
+                    {pageNumber === 1 ? (
+                      <SheetMasthead />
+                    ) : (
+                      <ContinuationMasthead
+                        pageNumber={pageNumber}
+                        pageCount={pageCount}
                       />
-                    </span>
-                  </span>
-                  <span className="lw-brand-type">
-                    <span className="lw-brand-name">
-                      {letterheadFacts.brand.toUpperCase()}
-                    </span>
-                    <span className="lw-brand-sub">
-                      Technologies Limited
-                    </span>
-                  </span>
-                </div>
-                <div className="lw-meta">
-                  <span className="lw-meta-line">
-                    <span className="lw-meta-dot" aria-hidden="true" />
-                    {letterheadFacts.headerLocation}
-                  </span>
-                  <span className="lw-meta-line">
-                    Est. {letterheadFacts.established} ·{" "}
-                    {letterheadFacts.registration}
-                  </span>
-                </div>
-              </header>
-
-              <div className="lw-masthead" aria-hidden="true">
-                <div className="lw-rule" />
-                <div className="lw-scale" />
-              </div>
-
-              <div className="lw-doc-label" aria-hidden="true">
-                <span>
-                  <Spark />
-                  Correspondence
-                </span>
-                <span>{letterheadFacts.descriptor}</span>
-              </div>
-
-              <div className="lw-letter" ref={letterRef}>
-                {(draft.date.trim() || draft.reference.trim()) && (
-                  <div className="lw-letter-meta">
-                    <span>{draft.date}</span>
-                    <span>
-                      {draft.reference.trim()
-                        ? `Our ref: ${draft.reference}`
-                        : ""}
-                    </span>
-                  </div>
-                )}
-
-                {recipientLines.length > 0 && (
-                  <div className="lw-recipient">
-                    <span className="lw-to">To</span>
-                    {recipientLines.map((line, index) => (
-                      <div key={`${index}-${line}`}>{line}</div>
-                    ))}
-                  </div>
-                )}
-
-                {draft.subject.trim() && (
-                  <h2 className="lw-subject">
-                    {parseInline(draft.subject, "*").map((segment, index) =>
-                      segment.mark ? (
-                        <span className="lw-accent" key={index}>
-                          {segment.text}
-                        </span>
-                      ) : (
-                        <span key={index}>{segment.text}</span>
-                      ),
                     )}
-                  </h2>
-                )}
-
-                {draft.salutation.trim() && <p>{draft.salutation}</p>}
-
-                {paragraphs.map((paragraph, index) => (
-                  <p key={index}>
-                    {parseInline(paragraph, "**").map((segment, segIndex) =>
-                      segment.mark ? (
-                        <strong key={segIndex}>{segment.text}</strong>
-                      ) : (
-                        <span key={segIndex}>{segment.text}</span>
-                      ),
-                    )}
-                  </p>
-                ))}
-
-                <div className="lw-signoff">
-                  {draft.closing.trim() && <p>{draft.closing}</p>}
-                  {hasSignature ? (
-                    <div className="lw-signature-slot">
-                      <span
-                        className="lw-signature"
-                        role="img"
-                        aria-label="Signature"
-                        style={signatureStyle}
-                      />
+                    <div className="lw-letter">
+                      {indices.map((blockIndex) => {
+                        const block = blocks[blockIndex];
+                        if (!block) return null;
+                        return (
+                          <div
+                            key={block.key}
+                            className={`lw-block lw-block-${block.kind}`}
+                          >
+                            {block.node}
+                          </div>
+                        );
+                      })}
                     </div>
-                  ) : (
-                    <div className="lw-signature-space" aria-hidden="true" />
-                  )}
-                  {draft.signerName.trim() && (
-                    <p className="lw-signer-name">{draft.signerName}</p>
-                  )}
-                  {draft.signerRole.trim() && (
-                    <p className="lw-signer-role">{draft.signerRole}</p>
-                  )}
-                </div>
-              </div>
-
-              <footer className="lw-foot">
-                <div className="lw-foot-rule" aria-hidden="true" />
-                <div className="lw-foot-row">
-                  <div>
-                    <div className="lw-foot-legal">
-                      {letterheadFacts.legalName}
-                    </div>
-                    <div className="lw-foot-fine">
-                      {letterheadFacts.registration} · {letterheadFacts.address}
-                    </div>
-                  </div>
-                  <div className="lw-foot-right">
-                    <div className="lw-foot-tag">
-                      <Spark />
-                      <span>
-                        {letterheadFacts.taglineLead}{" "}
-                        <span className="lw-accent">
-                          {letterheadFacts.taglineAccent}
-                        </span>
-                      </span>
-                    </div>
-                    {contactLine && (
-                      <div className="lw-foot-contact">{contactLine}</div>
-                    )}
-                  </div>
-                </div>
-              </footer>
-            </article>
+                    <SheetFooter contactLine={contactLine} />
+                  </article>
+                );
+              })}
+            </div>
           </div>
         </div>
 
         <p className="lw-preview-note">
           Print dialog: A4 · 100% scale · margins none · Save as PDF
         </p>
+      </div>
+
+      {/* Hidden probes + measurer: never visible, aria-hidden. */}
+      <div className="lw-measure" aria-hidden="true">
+        <div className="lw-sheet lw-probe" data-edition={draft.edition}>
+          <SheetMasthead />
+          <div className="lw-letter" ref={capFirstRef} />
+          <SheetFooter contactLine={contactLine} />
+        </div>
+        <div className="lw-sheet lw-probe" data-edition={draft.edition}>
+          <ContinuationMasthead pageNumber={2} pageCount={2} />
+          <div className="lw-letter" ref={capNextRef} />
+          <SheetFooter contactLine={contactLine} />
+        </div>
+        <div className="lw-sheet lw-measure-sheet" data-edition={draft.edition}>
+          <div className="lw-letter lw-measure-letter" ref={measureRef}>
+            {blocks.map((block) => (
+              <div
+                key={block.key}
+                className={`lw-block lw-block-${block.kind}`}
+              >
+                {block.node}
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );

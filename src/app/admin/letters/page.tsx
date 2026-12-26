@@ -27,8 +27,8 @@ export default async function LetterWriterPage() {
 
       <p className="adm-notice lw-intro">
         Draft a letter on the Bagatata letterhead, add your signature, then
-        print or save it as an A4 PDF. Drafts and your signature stay in this
-        browser only.
+        print or save it as an A4 PDF. Long letters continue automatically onto
+        extra pages. Drafts and your signature stay in this browser only.
       </p>
 
       <LetterWriter

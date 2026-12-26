@@ -254,11 +254,6 @@
   font: 600 11px/1.2 var(--font-body);
   white-space: nowrap;
 }
-.lw-fit.is-over {
-  border-color: #ff9d8a;
-  background: #ff9d8a14;
-  color: #ffb4a5;
-}
 .lw-stage {
   display: flex;
   justify-content: center;
@@ -268,6 +263,21 @@
 .lw-stage-inner {
   position: relative;
   flex: none;
+}
+.lw-pages {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  justify-items: center;
+  transform-origin: top left;
+}
+.lw-pages .lw-page-sheet {
+  position: relative;
+  top: auto;
+  left: auto;
+  flex: none;
+  margin: 0;
+  transform: none;
 }
 .lw-preview-note {
   margin: 0;
@@ -699,7 +709,57 @@
   color: var(--lw-gold);
 }
 
-/* Letter body — full content width, matching left/right margins */
+/* Continuation pages — compact masthead instead of the full letterhead */
+.lw-sheet .lw-cont-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8mm;
+  height: 8mm;
+}
+.lw-sheet .lw-cont-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.4mm;
+}
+.lw-sheet .lw-cont-mark-wrap {
+  width: 6.6mm;
+}
+.lw-sheet .lw-cont-mark-wrap::before {
+  display: none;
+}
+.lw-sheet .lw-cont-mark {
+  width: 6.6mm;
+}
+.lw-sheet .lw-cont-brand .lw-cont-name {
+  color: var(--lw-paper);
+  font: 600 11pt/0.95 var(--font-brand, "Space Grotesk"), Arial, sans-serif;
+  letter-spacing: 0.085em;
+}
+.lw-sheet .lw-cont-meta {
+  color: var(--lw-muted);
+  font: 500 6.4pt/1 var(--font-mono);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.lw-sheet .lw-cont-rule {
+  position: relative;
+  z-index: 1;
+  height: 0.28mm;
+  background: linear-gradient(
+    90deg,
+    var(--lw-rule-mid) 0%,
+    var(--lw-line) 55%,
+    transparent 100%
+  );
+}
+
+/* Letter flow — full content width, matching left/right margins.
+   Spacing lives inside each block as padding so the measured block heights
+   equal the printed heights when blocks are packed onto pages. */
 .lw-sheet .lw-letter {
   position: relative;
   z-index: 1;
@@ -709,62 +769,76 @@
   margin-top: 8.5mm;
   overflow: hidden;
   color: var(--lw-body);
-  font-size: 10.7pt;
-  line-height: 1.64;
 }
-.lw-sheet .lw-letter p {
-  margin: 0 0 4.4mm;
+.lw-sheet .lw-block {
+  display: block;
+}
+.lw-sheet .lw-block p,
+.lw-sheet .lw-block h2 {
+  margin: 0;
+}
+.lw-sheet .lw-block p {
   white-space: pre-line;
   text-wrap: pretty;
 }
-.lw-sheet .lw-letter strong {
+.lw-sheet .lw-block strong {
   color: var(--lw-paper);
   font-weight: 600;
 }
-.lw-sheet .lw-letter-meta {
-  display: flex;
-  justify-content: space-between;
-  gap: 8mm;
-  margin: 0 0 7.2mm;
-  color: var(--lw-faint);
-  font: 500 6.6pt/1.4 var(--font-mono);
-  letter-spacing: 0.125em;
-  text-transform: uppercase;
+.lw-sheet .lw-block-date {
+  padding-bottom: 5.8mm;
+  text-align: right;
+}
+.lw-sheet .lw-date {
+  color: var(--lw-muted);
+  font-size: 9.8pt;
+  line-height: 1.4;
+}
+.lw-sheet .lw-block-recipient {
+  padding-bottom: 6.4mm;
 }
 .lw-sheet .lw-recipient {
-  margin: 0 0 6.4mm;
-  font-size: 9.4pt;
+  color: var(--lw-body);
+  font-size: 9.8pt;
   line-height: 1.52;
 }
 .lw-sheet .lw-recipient div {
   margin: 0;
   white-space: pre-line;
 }
-.lw-sheet .lw-to {
-  display: flex;
-  align-items: center;
-  gap: 1.6mm;
-  margin-bottom: 1.7mm;
-  color: var(--lw-gold-label);
-  font: 500 6.2pt/1 var(--font-mono);
-  letter-spacing: 0.165em;
-  text-transform: uppercase;
+.lw-sheet .lw-block-subject {
+  padding-bottom: 5.8mm;
 }
 .lw-sheet .lw-subject {
-  margin: 0 0 5.8mm;
+  max-width: 168mm;
+  margin: 0 auto;
   color: var(--lw-paper);
-  font: 700 14pt/1.28 var(--font-display);
-  letter-spacing: -0.018em;
+  font: 700 11.6pt/1.32 var(--font-display);
+  letter-spacing: 0.016em;
+  text-align: center;
+  text-transform: uppercase;
   text-wrap: balance;
 }
 .lw-sheet .lw-accent {
   color: var(--lw-gold-label);
 }
-.lw-sheet .lw-signoff {
-  margin-top: 7.4mm;
+.lw-sheet .lw-block-salutation {
+  padding-bottom: 4.4mm;
+  color: var(--lw-body);
+  font-size: 10.7pt;
+  line-height: 1.64;
 }
-.lw-sheet .lw-signoff p {
-  margin: 0;
+.lw-sheet .lw-block-paragraph {
+  padding-bottom: 4.4mm;
+  color: var(--lw-body);
+  font-size: 10.7pt;
+  line-height: 1.64;
+}
+.lw-sheet .lw-block-signoff {
+  padding-top: 7.4mm;
+  color: var(--lw-body);
+  font-size: 10.7pt;
+  line-height: 1.5;
 }
 .lw-sheet .lw-signature-space {
   height: 15mm;
@@ -790,11 +864,11 @@
   -webkit-mask-size: contain;
   mask-size: contain;
 }
-.lw-sheet .lw-signer-name {
+.lw-sheet .lw-block .lw-signer-name {
   color: var(--lw-paper);
   font-weight: 600;
 }
-.lw-sheet .lw-signer-role {
+.lw-sheet .lw-block .lw-signer-role {
   margin-top: 0.9mm;
   color: var(--lw-muted);
   font-size: 8.9pt;
@@ -855,6 +929,31 @@
   letter-spacing: 0.1em;
 }
 
+/* ---------- Hidden probes + block measurer (off-screen, aria-hidden) ---------- */
+.lw-measure {
+  position: fixed;
+  top: 0;
+  left: -12000px;
+  width: 210mm;
+  height: 297mm;
+  visibility: hidden;
+  pointer-events: none;
+}
+.lw-measure-sheet {
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 16mm !important;
+  overflow: visible !important;
+  box-shadow: none !important;
+}
+.lw-measure-sheet .lw-letter {
+  flex: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  overflow: visible !important;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
   .lw {
@@ -890,7 +989,7 @@
   }
 }
 
-/* ---------- Print: only the A4 sheet, full bleed, one page ---------- */
+/* ---------- Print: the A4 page sheets only, full bleed, multi-page ---------- */
 @media print {
   @page {
     size: 210mm 297mm;
@@ -899,10 +998,10 @@
   html,
   body {
     width: 210mm !important;
-    height: 297mm !important;
+    height: auto !important;
     min-height: 0 !important;
-    max-height: 297mm !important;
-    overflow: hidden !important;
+    max-height: none !important;
+    overflow: visible !important;
     background: transparent !important;
   }
   /* Drop site chrome (header, footer, splash, skip link, dev overlay). */
@@ -912,10 +1011,10 @@
   #main-content {
     display: block !important;
     width: 210mm !important;
-    height: 297mm !important;
+    height: auto !important;
     margin: 0 !important;
     padding: 0 !important;
-    overflow: hidden !important;
+    overflow: visible !important;
   }
   #main-content .adm-shell {
     display: block !important;
@@ -929,23 +1028,26 @@
   #main-content .adm {
     width: 210mm !important;
     max-width: none !important;
-    height: 297mm !important;
+    height: auto !important;
     margin: 0 !important;
     padding: 0 !important;
-    overflow: hidden !important;
+    overflow: visible !important;
   }
-  /* Remove the admin headings, tabs, form and preview labels from layout. */
+  /* Remove the admin headings, notice, form and preview labels from layout. */
   #main-content .adm > :not(.lw) {
     display: none !important;
   }
   .lw {
     display: block !important;
     width: 210mm !important;
-    height: 297mm !important;
+    height: auto !important;
     margin: 0 !important;
-    overflow: hidden !important;
+    overflow: visible !important;
   }
-  .lw-form {
+  .lw-form,
+  .lw-measure,
+  .lw-preview-head,
+  .lw-preview-note {
     display: none !important;
   }
   .lw-preview-col {
@@ -954,17 +1056,19 @@
     width: 210mm !important;
     margin: 0 !important;
   }
-  .lw-preview-head,
-  .lw-preview-note {
-    display: none !important;
-  }
   .lw-stage,
   .lw-stage-inner {
+    display: block !important;
     width: 210mm !important;
-    height: 297mm !important;
+    height: auto !important;
     overflow: visible !important;
   }
-  .lw-sheet {
+  .lw-pages {
+    display: block !important;
+    width: 210mm !important;
+    transform: none !important;
+  }
+  .lw-sheet.lw-page-sheet {
     position: relative !important;
     top: auto !important;
     left: auto !important;
@@ -976,5 +1080,9 @@
     border-radius: 0 !important;
     overflow: hidden !important;
     break-inside: avoid;
+    break-after: page;
+  }
+  .lw-sheet.lw-page-sheet:last-child {
+    break-after: auto;
   }
 }

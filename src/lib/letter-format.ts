@@ -58,3 +58,70 @@ export function parseInline(text: string, mark: "*" | "**"): InlineSegment[] {
   }
   return segments;
 }
+
+/**
+ * Very long paragraphs are split on sentence (or word) boundaries so no single
+ * block is taller than an A4 page. Normal paragraphs pass through untouched.
+ */
+export function splitLongText(text: string, maxChars = 1800): string[] {
+  if (text.length <= maxChars) return [text];
+
+  const sentences = text.match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g) ?? [text];
+  const chunks: string[] = [];
+  let current = "";
+
+  const flush = () => {
+    const trimmed = current.trim();
+    if (trimmed) chunks.push(trimmed);
+    current = "";
+  };
+
+  for (const sentence of sentences) {
+    if (sentence.length > maxChars) {
+      flush();
+      for (const word of sentence.split(/\s+/).filter(Boolean)) {
+        if (current && current.length + 1 + word.length > maxChars) flush();
+        current = current ? `${current} ${word}` : word;
+      }
+      continue;
+    }
+    if (current.length + sentence.length > maxChars) flush();
+    current += sentence;
+  }
+  flush();
+
+  return chunks.length > 0 ? chunks : [text];
+}
+
+/**
+ * Pack measured blocks onto A4 pages. Page 1 is shorter (full masthead);
+ * continuation pages use the compact masthead. A block taller than a whole
+ * page still gets its own page (paragraphs are pre-split by splitLongText).
+ */
+export function paginateBlocks(
+  heights: number[],
+  firstCapacity: number,
+  nextCapacity: number,
+): number[][] {
+  if (heights.length === 0) return [[]];
+  const first = firstCapacity > 0 ? firstCapacity : 1;
+  const rest = nextCapacity > 0 ? nextCapacity : first;
+  const pages: number[][] = [];
+  let current: number[] = [];
+  let used = 0;
+  let capacity = first;
+
+  heights.forEach((height, index) => {
+    if (current.length > 0 && used + height > capacity) {
+      pages.push(current);
+      current = [];
+      used = 0;
+      capacity = rest;
+    }
+    current.push(index);
+    used += height;
+  });
+
+  if (current.length > 0) pages.push(current);
+  return pages;
+}

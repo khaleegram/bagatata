@@ -4,7 +4,7 @@ Print-ready A4 stationery in the website's dark-gold design language: the approv
 
 There are two ways to use it:
 
-1. **Admin letter writer (recommended)** — sign in at `/admin/letters` on the Bagatata site, draft the letter, upload your signature PNG, print or save a one-page A4 PDF.
+1. **Admin letter writer (recommended)** — sign in at `/admin/letters` on the Bagatata site, draft the letter, upload your signature PNG, print or save an A4 PDF (long letters paginate automatically).
 2. **Standalone file** — open `letterhead/index.html` in Chrome or Edge; fully self-contained, no server needed.
 
 Brand details printed on both: **Bagatata Technologies Limited · RC 9936491 · Est. 2026 · Minister Hill, Zuba, Abuja** (stationery address supplied by the founder) · `Ideas. Products. Real impact.`
@@ -14,18 +14,19 @@ Brand details printed on both: **Bagatata Technologies Limited · RC 9936491 · 
 Sign in to `/admin` with the `ADMIN_PASSWORD`, then open **Letter writer** in the admin sidebar.
 
 - **Live A4 preview** beside the form — exactly what prints, scaled to fit your screen.
-- **Fields**: edition (Dark / Ivory), date, our reference, recipient block, subject, salutation, body, closing, signer name and role.
+- **Fields**: edition (Dark / Ivory), date, recipient block, subject, salutation, body, closing, signer name and role. No reference line.
+  - Formal letter layout: date aligned right, recipient block (no “To” label), subject printed centred in capitals, then salutation, body and sign-off.
   - Blank line in the body starts a new paragraph.
   - `**double asterisks**` in the body → bold.
   - `*single asterisks*` in the subject → gold accent.
 - **Signature** (`Add signature`): upload a PNG (JPG/WebP also accepted, max 2 MB) — white or transparent background both work. The image is converted into an ink mask that prints **warm gold on the Dark edition** and **dark ink on the Ivory edition**, sitting above your name. It is remembered in this browser for future letters; **Remove · leave space** returns to a clean unsigned space. With no signature, the letter prints with blank signing space.
 - **Drafts autosave** in this browser only (`localStorage`) — nothing is sent to or stored on the server. **New letter** clears the form (keeps your signature); **Use sample** restores the starter letter.
-- **One-page guard**: a chip above the preview reads *Fits one A4 page* or *Too long — clipped when printed*.
-- **Print / Save PDF** prints only the letterhead sheet — the site header, footer, admin form and controls are removed from the print layout, and the output is exactly one A4 page.
+- **Long letters paginate automatically**: a chip above the preview shows *1 A4 page* or *N A4 pages*. Page 1 carries the full letterhead; pages 2+ get a compact continuation masthead (`Page 2 of N`) and the same footer. Content is never clipped.
+- **Print / Save PDF** prints only the page sheets — the site header, footer, admin form and controls are removed from the print layout, and each sheet prints as one A4 page.
   - In the dialog choose **Save as PDF**, **A4**, **100 % scale**, **Margins: None**, and keep **Background graphics on**.
 - The footer contact line follows site configuration (`NEXT_PUBLIC_SITE_URL` / `NEXT_PUBLIC_CONTACT_EMAIL`); it shows the current deployment `bagatata.vercel.app` until a custom domain or public email is confirmed.
 
-Covered by `tests/letters.spec.ts` (run with `pnpm test:db`): admin gate, live preview + formatting, autosave across reload, signature upload/tint/removal, single-page A4 PDF, overflow warning, and no horizontal overflow at 320/390/768 px.
+Covered by `tests/letters.spec.ts` (run with `pnpm test:db`): admin gate, formal layout + live preview formatting, autosave across reload, signature upload/tint/removal, single-page A4 PDF, multi-page flow + PDF page count, and no horizontal overflow at 320/390/768 px.
 
 ## Standalone folder — what's here
 
@@ -47,7 +48,7 @@ Covered by `tests/letters.spec.ts` (run with `pnpm test:db`): admin gate, live p
 
 1. Open `letterhead/index.html` in Chrome or Edge.
 2. Pick an edition — **Dark** or **Ivory** — and **Sample letter** or **Blank**.
-3. Click anywhere in the letter and type. Bracketed placeholders (`[Recipient Name]`, `[Name]`, …) auto-select on click, so typing replaces them.
+3. Click anywhere in the letter and type. The layout follows a formal letter: date right, recipient block, centred uppercase subject, salutation, body, sign-off. Bracketed placeholders (`[Recipient Name]`, `[Name]`, …) auto-select on click, so typing replaces them.
 4. Press **Print / Save PDF** (or `Ctrl/Cmd + P`) with:
    - Destination: **Save as PDF** (or a printer)
    - Paper: **A4**
@@ -55,7 +56,7 @@ Covered by `tests/letters.spec.ts` (run with `pnpm test:db`): admin gate, live p
    - Scale: **100 %** (default)
    - Background graphics: **on** (the stylesheet requests exact colours, so it is already forced in Chromium)
 
-Typed edits are saved only in this browser (`localStorage`) — nothing is uploaded. **Reset** restores the sample letter and clears saved edits. If a letter grows beyond one page, a warning appears above the sheet; printing clips at exactly one A4 page.
+Typed edits are saved only in this browser (`localStorage`) — nothing is uploaded. **Reset** restores the sample letter and clears saved edits. Long letters shrink slightly first, then flow onto extra pages (shown with page guides and a page count); nothing is clipped. For proper continuation headers use the admin letter writer.
 
 ### Which edition?
 
