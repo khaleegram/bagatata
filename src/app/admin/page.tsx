@@ -3,7 +3,6 @@ import { enquiryStatuses, statusLabel } from "@/content/enquiry-status";
 import { requireAdmin } from "@/lib/admin-auth";
 import { dbIsConfigured } from "@/lib/db";
 import { listEnquiries, statusCounts } from "@/lib/enquiries";
-import { logout } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -49,22 +48,10 @@ export default async function AdminPage({
     <>
       <div className="adm-head">
         <div>
-          <span className="adm-eyebrow">Bagatata admin</span>
+          <span className="adm-eyebrow">Enquiries</span>
           <h1>Project enquiries</h1>
         </div>
-        <form action={logout}>
-          <button className="adm-ghost" type="submit">
-            Sign out
-          </button>
-        </form>
       </div>
-
-      <nav className="adm-tabs" aria-label="Admin sections">
-        <Link href="/admin" aria-current="page">
-          Project enquiries
-        </Link>
-        <Link href="/admin/topics">Topic claims</Link>
-      </nav>
 
       <div className="adm-stats">
         <div className="adm-card">

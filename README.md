@@ -51,6 +51,11 @@ Tests cover product ordering and links, desktop disclosure controls, mobile menu
 
 Cards retain the original order and wide / wide / paired composition. Visuals and descriptive copy have separate areas, and the whole card is a keyboard-accessible link. On mobile, cards form a single column. Every interface illustration is explicitly labeled. All four products now have a confirmed public domain, so each card opens that live site in a new tab; the internal `/products/[slug]` pages remain reachable from the products menu and footer and carry their own “Visit product website” action. `content/products.json` remains the original handoff catalog; the application’s active source is `src/content/products.ts`.
 
+## Brand stationery
+
+- `/admin/letters` — the **Letter writer** (in the admin sidebar): draft a letter on the Bagatata letterhead, add your signature PNG (tinted gold on Dark / dark ink on Ivory, remembered in this browser), see a live A4 preview with a one-page fit check, then print or save a single-page A4 PDF. Drafts stay in the browser (`localStorage`); no database is involved. Covered by `tests/letters.spec.ts` (`pnpm test:db`).
+- `letterhead/`: self-contained standalone letterhead in the site's dark-gold design language — Dark signature and Ivory print editions, editable sample letter, blank A4 PDFs, 300 DPI PNG backgrounds for Word/Google Docs, and automated checks. Open `letterhead/index.html`; usage, formatting rules (`*gold*`, `**bold**`), contact configuration (public email/phone remain blank until confirmed) and re-export commands are in `letterhead/README.md`. Stationery address: Minister Hill, Zuba, Abuja (founder-supplied).
+
 ## Configuration and contact delivery
 
 Copy `.env.example` to `.env.local`, then fill only confirmed values. Never commit credentials.

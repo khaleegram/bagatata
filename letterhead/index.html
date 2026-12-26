@@ -1,0 +1,1235 @@
+<!doctype html>
+<html lang="en-NG" data-theme="dark" data-mode="sample">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0c0c0b" />
+    <meta
+      name="description"
+      content="Official A4 letterhead for Bagatata Technologies Limited — dark gold signature edition and ivory print edition."
+    />
+    <title>Bagatata Technologies Limited — Letterhead</title>
+    <link rel="icon" type="image/png" href="./assets/ribbon-b-primary.png" />
+    <style>
+      /* ------------------------------------------------------------------
+         Bagatata Technologies Limited — Letterhead
+         Design language: dark "gold instrument panel" from the website.
+         A4 · 210 × 297 mm · print-ready (Print → Save as PDF, A4, 100%).
+         ------------------------------------------------------------------ */
+
+      @font-face {
+        font-family: "Archivo";
+        src: url("./assets/fonts/archivo-latin.woff2") format("woff2");
+        font-weight: 100 900;
+        font-stretch: 62% 125%;
+        font-style: normal;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Inter";
+        src: url("./assets/fonts/inter-latin.woff2") format("woff2");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        src: url("./assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
+        font-weight: 400 800;
+        font-style: normal;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Space Grotesk";
+        src: url("./assets/fonts/space-grotesk-latin.woff2") format("woff2");
+        font-weight: 400 700;
+        font-style: normal;
+        font-display: block;
+      }
+
+      /* ---------- Design tokens ---------- */
+      :root {
+        --font-display: "Archivo", Arial, sans-serif;
+        --font-body: "Inter", Arial, sans-serif;
+        --font-mono: "JetBrains Mono", "Courier New", monospace;
+        --font-brand: "Space Grotesk", Arial, sans-serif;
+
+        /* Dark signature edition */
+        --bg: #0c0c0b;
+        --bg-glow-1: #9e652538;
+        --bg-glow-2: #9e65251c;
+        --paper: #f1eee6;
+        --body: #e7e3d9;
+        --muted: #bdc0b9;
+        --faint: #9d9a91;
+        --gold: #ddb47a;
+        --gold-label: #ddb47a;
+        --gold-hi: #f5d29a;
+        --gold-deep: #a7773d;
+        --line: #ddb47a30;
+        --rule-mid: #ddb47a66;
+        --rule-strong: #ddb47a;
+        --grid: #ddb47a0f;
+        --corner: #ddb47a3b;
+        --halo: #c9903f4d;
+        --orbit: #ddb47a;
+        --orbit-opacity: 0.16;
+        --watermark-opacity: 0.052;
+        --grain-opacity: 0.045;
+        --select: #ddb47a;
+        --select-text: #1c170f;
+      }
+
+      html[data-theme="ivory"] {
+        /* Ivory print edition — from the verified brand board */
+        --bg: #f4eddf;
+        --bg-glow-1: #d4a57422;
+        --bg-glow-2: #8b5e340f;
+        --paper: #1f1910;
+        --body: #2e261b;
+        --muted: #5d5344;
+        --faint: #6b604d;
+        --gold: #a7773d;
+        --gold-label: #855a26;
+        --gold-hi: #c99857;
+        --gold-deep: #7d5524;
+        --line: #a7773d38;
+        --rule-mid: #a7773d80;
+        --rule-strong: #a7773d;
+        --grid: #a7773d0d;
+        --corner: #a7773d59;
+        --halo: #d4a5744d;
+        --orbit: #8b5e34;
+        --orbit-opacity: 0.15;
+        --watermark-opacity: 0.055;
+        --grain-opacity: 0.13;
+      }
+
+      /* ---------- Base ---------- */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #070706;
+        color: #f1eee6;
+        font-family: var(--font-body);
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 3px;
+      }
+
+      /* ---------- Screen chrome (never printed) ---------- */
+      .toolbar-wrap {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 16px 10px;
+        pointer-events: none;
+      }
+      .toolbar {
+        pointer-events: auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        max-width: 100%;
+        padding: 8px;
+        border: 1px solid #ddb47a2e;
+        border-radius: 26px;
+        background: #151411f2;
+        box-shadow:
+          0 24px 60px #000c,
+          inset 0 1px 0 #ddb47a22;
+        backdrop-filter: blur(16px);
+      }
+      .seg {
+        display: inline-flex;
+        padding: 3px;
+        border: 1px solid #ddb47a22;
+        border-radius: 100px;
+        background: #0a0908;
+      }
+      .seg button {
+        min-height: 34px;
+        padding: 8px 13px;
+        border: 0;
+        border-radius: 100px;
+        background: transparent;
+        color: #bdc0b9;
+        font: 500 10px/1 var(--font-mono);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        transition:
+          color 0.18s,
+          background 0.18s;
+      }
+      .seg button:hover {
+        color: #f1eee6;
+      }
+      .seg button[aria-pressed="true"] {
+        background: var(--gold);
+        color: #1c170f;
+        font-weight: 600;
+      }
+      .tb-divider {
+        width: 1px;
+        height: 22px;
+        background: #ddb47a2e;
+      }
+      .tb-print {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 40px;
+        padding: 4px 5px 4px 17px;
+        border: 1px solid #e3bd8a;
+        border-radius: 100px;
+        background: var(--gold);
+        color: #1c170f;
+        font: 600 12px/1 var(--font-body);
+        white-space: nowrap;
+        box-shadow: 0 10px 32px #c9903f40;
+        transition:
+          background 0.18s,
+          transform 0.18s;
+      }
+      .tb-print:hover {
+        background: #ebc897;
+        transform: translateY(-1px);
+      }
+      .tb-print .chip {
+        display: grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #2b241b;
+        color: #e9c898;
+      }
+      .tb-print svg {
+        width: 14px;
+        height: 14px;
+      }
+      .tb-ghost {
+        min-height: 36px;
+        padding: 8px 12px;
+        border: 0;
+        border-radius: 100px;
+        background: transparent;
+        color: #bdc0b9;
+        font: 500 11px/1 var(--font-body);
+        transition:
+          color 0.18s,
+          background 0.18s;
+      }
+      .tb-ghost:hover {
+        color: #f1eee6;
+        background: #ffffff08;
+      }
+      .hint {
+        pointer-events: none;
+        margin: 0;
+        padding: 0 16px;
+        color: #9d9a91;
+        font: 500 10.5px/1.5 var(--font-mono);
+        letter-spacing: 0.04em;
+        text-align: center;
+        text-wrap: balance;
+      }
+      .hint .warn {
+        display: none;
+        color: #f0b37e;
+      }
+      html[data-overflow="true"] .hint .warn {
+        display: inline;
+      }
+
+      /* ---------- Desk & sheet ---------- */
+      .desk {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 18px 0 56px;
+      }
+      .sheet-fit {
+        width: 210mm;
+        height: 297mm;
+        margin: 0 auto;
+        position: relative;
+      }
+      .sheet {
+        position: relative;
+        width: 210mm;
+        height: 297mm;
+        margin: 0;
+        padding: 13mm 16mm 11mm;
+        overflow: hidden;
+        isolation: isolate;
+        display: flex;
+        flex-direction: column;
+        background: var(--bg);
+        color: var(--body);
+        font-family: var(--font-body);
+        font-optical-sizing: auto;
+        font-feature-settings: "ss01", "cv11";
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        box-shadow:
+          0 40px 110px #000e,
+          0 0 0 1px #ddb47a1f;
+        transform-origin: top left;
+      }
+      html[data-theme="ivory"] .sheet {
+        background: linear-gradient(178deg, #f7f1e4 0%, #f2ebdb 58%, #efe6d3 100%);
+        box-shadow:
+          0 40px 110px #000e,
+          0 0 0 1px #a7773d2e;
+      }
+
+      /* Ambient background layers */
+      .sheet-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .bg-glow {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(ellipse 58% 36% at 90% -2%, var(--bg-glow-1), transparent 62%),
+          radial-gradient(ellipse 52% 40% at -4% 104%, var(--bg-glow-2), transparent 66%);
+      }
+      .bg-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+          linear-gradient(var(--grid) 1px, transparent 1px);
+        background-size: 11mm 11mm;
+        -webkit-mask-image: radial-gradient(ellipse 78% 52% at 84% 4%, #000 0%, transparent 72%);
+        mask-image: radial-gradient(ellipse 78% 52% at 84% 4%, #000 0%, transparent 72%);
+      }
+      .bg-orbit {
+        position: absolute;
+        border-radius: 50%;
+        border: 0.22mm solid var(--line);
+      }
+      .bg-orbit-1 {
+        width: 62mm;
+        height: 62mm;
+        right: -17mm;
+        top: -21mm;
+      }
+      .bg-orbit-2 {
+        width: 96mm;
+        height: 96mm;
+        right: -34mm;
+        top: -38mm;
+        border-color: var(--grid);
+      }
+      .bg-bottom-glow {
+        position: absolute;
+        inset: auto 0 0 0;
+        height: 42mm;
+        background: radial-gradient(ellipse 70% 100% at 50% 120%, var(--bg-glow-1), transparent 70%);
+        opacity: 0.55;
+      }
+      .bg-grain {
+        position: absolute;
+        inset: 0;
+        opacity: var(--grain-opacity);
+        mix-blend-mode: multiply;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        background-size: 46mm 46mm;
+      }
+      html[data-theme="ivory"] .watermark > img {
+        mix-blend-mode: multiply;
+      }
+
+      /* Ghost ribbon-B watermark + orbital rings */
+      .watermark {
+        position: absolute;
+        right: 5mm;
+        top: 122mm;
+        width: 82mm;
+        height: 82mm;
+        z-index: 0;
+        pointer-events: none;
+      }
+      .watermark > img {
+        position: absolute;
+        inset: 9% ;
+        width: 82%;
+        height: 82%;
+        object-fit: contain;
+        opacity: var(--watermark-opacity);
+      }
+      .watermark > svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        color: var(--orbit);
+        opacity: var(--orbit-opacity);
+        overflow: visible;
+      }
+
+      /* Corner registration brackets */
+      .corner {
+        position: absolute;
+        width: 3.4mm;
+        height: 3.4mm;
+        z-index: 2;
+        pointer-events: none;
+      }
+      .corner::before,
+      .corner::after {
+        content: "";
+        position: absolute;
+        background: var(--corner);
+      }
+      .corner::before {
+        width: 100%;
+        height: 0.2mm;
+      }
+      .corner::after {
+        width: 0.2mm;
+        height: 100%;
+      }
+      .corner-tl {
+        top: 5.8mm;
+        left: 5.8mm;
+      }
+      .corner-tr {
+        top: 5.8mm;
+        right: 5.8mm;
+      }
+      .corner-tr::before {
+        right: 0;
+      }
+      .corner-tr::after {
+        right: 0;
+      }
+      .corner-bl {
+        bottom: 5.8mm;
+        left: 5.8mm;
+      }
+      .corner-bl::before {
+        bottom: 0;
+      }
+      .corner-bl::after {
+        bottom: 0;
+      }
+      .corner-br {
+        bottom: 5.8mm;
+        right: 5.8mm;
+      }
+      .corner-br::before {
+        right: 0;
+        bottom: 0;
+      }
+      .corner-br::after {
+        right: 0;
+        bottom: 0;
+      }
+
+      /* Bottom gold edge */
+      .sheet::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 3;
+        height: 0.85mm;
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          var(--gold-deep) 16%,
+          var(--gold) 46%,
+          var(--gold-hi) 54%,
+          var(--gold-deep) 82%,
+          transparent 100%
+        );
+        opacity: 0.9;
+      }
+
+      /* ---------- Masthead ---------- */
+      .lh-header {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 8mm;
+      }
+      .lockup {
+        display: flex;
+        align-items: center;
+        gap: 3.1mm;
+      }
+      .mark-wrap {
+        position: relative;
+        width: 10.4mm;
+        flex: none;
+        isolation: isolate;
+      }
+      .mark-wrap::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        left: 50%;
+        top: 50%;
+        width: 24mm;
+        height: 24mm;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: radial-gradient(circle, var(--halo) 0%, transparent 64%);
+      }
+      .ribbon-mark {
+        position: relative;
+        display: block;
+        width: 10.4mm;
+        aspect-ratio: 831 / 1005;
+        overflow: hidden;
+      }
+      .ribbon-mark img {
+        position: absolute;
+        display: block;
+        max-width: none;
+        height: auto;
+        width: 150.9025%;
+        left: -22.6233%;
+        top: -13.2338%;
+      }
+      .brand-type {
+        display: flex;
+        flex-direction: column;
+        gap: 1.55mm;
+      }
+      .brand-name {
+        margin: 0;
+        color: var(--paper);
+        font: 600 15.4pt/0.92 var(--font-brand);
+        letter-spacing: 0.078em;
+      }
+      .brand-sub {
+        color: var(--gold-label);
+        font: 500 6.3pt/1 var(--font-body);
+        letter-spacing: 0.245em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .header-meta {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 2.1mm;
+        padding-top: 1.2mm;
+        text-align: right;
+      }
+      .meta-line {
+        display: inline-flex;
+        align-items: center;
+        gap: 2mm;
+        color: var(--muted);
+        font: 500 6.6pt/1 var(--font-mono);
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .meta-dot {
+        width: 1.1mm;
+        height: 1.1mm;
+        border-radius: 50%;
+        background: var(--gold);
+        box-shadow: 0 0 0 1.3mm #ddb47a1c;
+      }
+      html[data-theme="ivory"] .meta-dot {
+        box-shadow: 0 0 0 1.3mm #a7773d1c;
+      }
+
+      /* Masthead rule system */
+      .masthead {
+        position: relative;
+        z-index: 1;
+        margin-top: 5.2mm;
+      }
+      .masthead-rule {
+        height: 0.32mm;
+        background: linear-gradient(
+          90deg,
+          var(--rule-strong) 0%,
+          var(--rule-strong) 11%,
+          var(--rule-mid) 30%,
+          var(--line) 68%,
+          transparent 100%
+        );
+      }
+      .masthead-scale {
+        height: 1.7mm;
+        margin-top: 0.7mm;
+        background-image:
+          repeating-linear-gradient(90deg, var(--rule-mid) 0 0.24mm, transparent 0.24mm 10mm),
+          repeating-linear-gradient(90deg, var(--line) 0 0.18mm, transparent 0.18mm 2mm);
+        background-size:
+          100% 100%,
+          100% 52%;
+        background-position:
+          0 0,
+          0 100%;
+        background-repeat: no-repeat;
+        -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 26%, transparent 66%);
+        mask-image: linear-gradient(90deg, #000 0%, #000 26%, transparent 66%);
+      }
+      .doc-label {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20mm;
+        margin-top: 2.5mm;
+        color: var(--faint);
+        font: 500 6.3pt/1.4 var(--font-mono);
+        letter-spacing: 0.155em;
+        text-transform: uppercase;
+      }
+      .doc-label span {
+        display: inline-flex;
+        align-items: center;
+        gap: 1.7mm;
+      }
+      .spark {
+        width: 2.5mm;
+        height: 2.5mm;
+        flex: none;
+        color: var(--gold);
+      }
+
+      /* ---------- Letter ---------- */
+      .letter {
+        position: relative;
+        z-index: 1;
+        flex: 1 1 auto;
+        min-height: 0;
+        width: 100%;
+        max-width: none;
+        margin-top: 8.5mm;
+        overflow: hidden;
+        outline: none;
+        caret-color: var(--gold);
+        font-size: 10.7pt;
+        line-height: 1.64;
+        color: var(--body);
+      }
+      html[data-mode="blank"] .letter {
+        display: none;
+      }
+      .letter:focus-visible {
+        outline: 0.3mm solid var(--rule-mid);
+        outline-offset: 3.6mm;
+      }
+      .letter p {
+        margin: 0 0 4.4mm;
+        text-wrap: pretty;
+      }
+      .letter > div {
+        margin: 0 0 4.4mm;
+      }
+      .letter strong {
+        color: var(--paper);
+        font-weight: 600;
+      }
+      .letter-meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 8mm;
+        margin: 0 0 7.2mm;
+        color: var(--faint);
+        font: 500 6.6pt/1.4 var(--font-mono);
+        letter-spacing: 0.125em;
+        text-transform: uppercase;
+      }
+      .recipient {
+        margin: 0 0 6.4mm;
+        font-size: 9.4pt;
+        line-height: 1.52;
+      }
+      .to-label {
+        display: flex;
+        align-items: center;
+        gap: 1.6mm;
+        margin-bottom: 1.7mm;
+        color: var(--gold-label);
+        font: 500 6.2pt/1 var(--font-mono);
+        letter-spacing: 0.165em;
+        text-transform: uppercase;
+      }
+      .recipient .recipient-line {
+        margin: 0;
+      }
+      .subject {
+        margin: 0 0 5.8mm;
+        color: var(--paper);
+        font: 700 14pt/1.28 var(--font-display);
+        letter-spacing: -0.018em;
+        text-wrap: balance;
+      }
+      .subject .accent {
+        color: var(--gold-label);
+      }
+      .signoff {
+        margin-top: 7.4mm;
+      }
+      .signoff p {
+        margin: 0;
+      }
+      .signature-space {
+        height: 15mm;
+      }
+      .signature-name {
+        color: var(--paper);
+        font-weight: 600;
+      }
+      .signature-role {
+        margin-top: 0.9mm !important;
+        color: var(--muted);
+        font-size: 8.9pt;
+        line-height: 1.45;
+      }
+
+      /* ---------- Footer ---------- */
+      .lh-footer {
+        position: relative;
+        z-index: 1;
+        margin-top: auto;
+        padding-top: 4.4mm;
+      }
+      .footer-rule {
+        height: 0.28mm;
+        background: linear-gradient(
+          90deg,
+          var(--line) 0%,
+          var(--rule-mid) 34%,
+          var(--rule-mid) 66%,
+          var(--line) 100%
+        );
+      }
+      .footer-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 10mm;
+        padding-top: 3.1mm;
+      }
+      .footer-legal {
+        color: var(--paper);
+        font: 600 8.4pt/1.2 var(--font-body);
+        letter-spacing: 0.005em;
+      }
+      .footer-fine {
+        margin-top: 1.5mm;
+        color: var(--muted);
+        font: 500 6.2pt/1.45 var(--font-mono);
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+      .footer-right {
+        text-align: right;
+      }
+      .footer-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 1.7mm;
+        color: var(--paper);
+        font: 600 8.4pt/1.2 var(--font-body);
+        letter-spacing: 0.005em;
+      }
+      .footer-tag .accent {
+        color: var(--gold-label);
+      }
+      .footer-contact {
+        margin-top: 1.5mm;
+        color: var(--muted);
+        font: 500 6.2pt/1.45 var(--font-mono);
+        letter-spacing: 0.1em;
+      }
+      .footer-contact[hidden] {
+        display: block;
+        visibility: hidden;
+      }
+
+      /* ---------- Print ---------- */
+      @page {
+        size: 210mm 297mm;
+        margin: 0;
+      }
+      @media print {
+        html,
+        body {
+          width: 210mm;
+          height: 297mm;
+          background: var(--bg) !important;
+          overflow: hidden;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        html[data-theme="ivory"],
+        html[data-theme="ivory"] body {
+          background: #f3ecdd !important;
+        }
+        .toolbar-wrap,
+        .hint {
+          display: none !important;
+        }
+        .desk {
+          display: block !important;
+          padding: 0 !important;
+        }
+        .sheet-fit {
+          width: 210mm !important;
+          height: 297mm !important;
+          margin: 0 !important;
+        }
+        .sheet {
+          transform: none !important;
+          box-shadow: none !important;
+          margin: 0 !important;
+          border-radius: 0 !important;
+        }
+        .letter:focus-visible {
+          outline: none;
+        }
+      }
+
+      /* ---------- Small screens ---------- */
+      @media (max-width: 720px) {
+        .toolbar {
+          border-radius: 22px;
+          padding: 7px;
+          gap: 6px;
+        }
+        .seg button {
+          min-height: 40px;
+          padding: 9px 14px;
+        }
+        .tb-print {
+          min-height: 44px;
+        }
+        .tb-ghost {
+          min-height: 44px;
+          padding: 8px 14px;
+        }
+        .tb-divider {
+          display: none;
+        }
+        .toolbar-wrap {
+          padding: 10px 10px 8px;
+          gap: 9px;
+        }
+        .desk {
+          padding-top: 8px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Screen-only controls -->
+    <div class="toolbar-wrap">
+      <div class="toolbar" role="toolbar" aria-label="Letterhead controls">
+        <div class="seg" role="group" aria-label="Edition">
+          <button type="button" data-set-theme="dark" aria-pressed="true">
+            Dark
+          </button>
+          <button type="button" data-set-theme="ivory" aria-pressed="false">
+            Ivory
+          </button>
+        </div>
+        <div class="seg" role="group" aria-label="Content">
+          <button type="button" data-set-mode="sample" aria-pressed="true">
+            Sample letter
+          </button>
+          <button type="button" data-set-mode="blank" aria-pressed="false">
+            Blank
+          </button>
+        </div>
+        <span class="tb-divider" aria-hidden="true"></span>
+        <button type="button" class="tb-print" data-action="print">
+          Print / Save PDF
+          <span class="chip" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+              <path d="M5 15 15 5M7 5h8v8" />
+            </svg>
+          </span>
+        </button>
+        <button type="button" class="tb-ghost" data-action="reset" title="Restore the sample letter and clear saved edits">
+          Reset
+        </button>
+      </div>
+      <p class="hint">
+        Click the letter to edit · Edits stay in this browser ·
+        <span class="warn">Letter is longer than one page — it will be clipped when printed. </span>
+        Print → A4 → 100% → Save as PDF
+      </p>
+    </div>
+
+    <main class="desk">
+      <div class="sheet-fit" id="sheet-fit">
+        <article class="sheet" id="sheet" aria-label="Bagatata Technologies Limited letterhead">
+          <!-- Ambient layers -->
+          <div class="sheet-bg" aria-hidden="true">
+            <div class="bg-glow"></div>
+            <div class="bg-grid"></div>
+            <div class="bg-orbit bg-orbit-1"></div>
+            <div class="bg-orbit bg-orbit-2"></div>
+            <div class="bg-bottom-glow"></div>
+            <div class="bg-grain"></div>
+            <div class="watermark">
+              <svg viewBox="0 0 400 400" fill="none" aria-hidden="true">
+                <ellipse cx="200" cy="200" rx="194" ry="86" transform="rotate(-27 200 200)" stroke="currentColor" stroke-width="0.7" />
+                <ellipse cx="200" cy="200" rx="186" ry="74" transform="rotate(38 200 200)" stroke="currentColor" stroke-width="0.55" stroke-dasharray="1.2 5" />
+                <ellipse cx="200" cy="200" rx="160" ry="160" stroke="currentColor" stroke-width="0.45" />
+                <circle cx="70" cy="292" r="2.4" fill="currentColor" />
+                <circle cx="341" cy="131" r="2" fill="currentColor" />
+              </svg>
+              <img src="./assets/ribbon-b-primary.png" alt="" />
+            </div>
+          </div>
+
+          <span class="corner corner-tl" aria-hidden="true"></span>
+          <span class="corner corner-tr" aria-hidden="true"></span>
+          <span class="corner corner-bl" aria-hidden="true"></span>
+          <span class="corner corner-br" aria-hidden="true"></span>
+
+          <!-- Masthead -->
+          <header class="lh-header">
+            <div class="lockup">
+              <span class="mark-wrap">
+                <span class="ribbon-mark">
+                  <img src="./assets/ribbon-b-primary.png" alt="Bagatata ribbon B mark" />
+                </span>
+              </span>
+              <span class="brand-type">
+                <span class="brand-name">BAGATATA</span>
+                <span class="brand-sub">Technologies Limited</span>
+              </span>
+            </div>
+            <div class="header-meta">
+              <span class="meta-line">
+                <span class="meta-dot" aria-hidden="true"></span>
+                Minister Hill · Zuba, Abuja
+              </span>
+              <span class="meta-line">Est. 2026 · RC 9936491</span>
+            </div>
+          </header>
+
+          <div class="masthead" aria-hidden="true">
+            <div class="masthead-rule"></div>
+            <div class="masthead-scale"></div>
+          </div>
+
+          <div class="doc-label" aria-hidden="true">
+            <span>
+              <svg class="spark" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 1.4c.95 6.25 4.35 9.65 10.6 10.6-6.25.95-9.65 4.35-10.6 10.6C11.05 16.35 7.65 12.95 1.4 12 7.65 11.05 11.05 7.65 12 1.4Z" fill="currentColor" />
+              </svg>
+              Correspondence
+            </span>
+            <span>Digital products — Software engineering</span>
+          </div>
+
+          <!-- Editable letter body -->
+          <section
+            class="letter"
+            id="letter"
+            contenteditable="true"
+            spellcheck="false"
+            aria-label="Letter body — click to edit"
+          >
+            <div class="letter-meta">
+              <span class="letter-date">26 December 2026</span>
+              <span class="letter-ref">Our ref: BTL/2026/001</span>
+            </div>
+
+            <div class="recipient">
+              <span class="to-label">To</span>
+              <div class="recipient-line"><span data-ph="[Recipient Name]">[Recipient Name]</span></div>
+              <div class="recipient-line"><span data-ph="[Role]">[Role]</span></div>
+              <div class="recipient-line"><span data-ph="[Organisation]">[Organisation]</span></div>
+              <div class="recipient-line"><span data-ph="[Address]">[Address]</span></div>
+            </div>
+
+            <h2 class="subject">Re: Building what <span class="accent">should exist.</span></h2>
+
+            <p>Dear <span data-ph="[Recipient Name]">[Recipient Name]</span>,</p>
+
+            <p>
+              Bagatata Technologies Limited is an Abuja-based technology
+              company. We design and engineer digital products — web
+              platforms, mobile apps, SaaS systems, and AI-enabled automation —
+              and we build custom software for founders, businesses, and
+              organizations.
+            </p>
+
+            <p>
+              We work across the full product journey: understanding the
+              problem, shaping the experience, building reliable systems,
+              launching them, and improving what we ship. Our focus stays
+              practical — software that fits the way people and organizations
+              actually work.
+            </p>
+
+            <p>
+              I am writing to introduce Bagatata and to open a conversation
+              about where we might be useful to you. If you have a product
+              idea, an existing system to improve, or a problem worth solving,
+              I would welcome the chance to hear about it.
+            </p>
+
+            <p>Thank you for your time.</p>
+
+            <div class="signoff">
+              <p class="closing">Sincerely,</p>
+              <div class="signature-space" aria-hidden="true"></div>
+              <p class="signature-name"><span data-ph="[Name]">[Name]</span></p>
+              <p class="signature-role">Founder, Bagatata Technologies Limited</p>
+            </div>
+          </section>
+
+          <!-- Footer -->
+          <footer class="lh-footer">
+            <div class="footer-rule" aria-hidden="true"></div>
+            <div class="footer-row">
+              <div class="footer-left">
+                <div class="footer-legal">Bagatata Technologies Limited</div>
+                <div class="footer-fine">RC 9936491 · Minister Hill, Zuba, Abuja</div>
+              </div>
+              <div class="footer-right">
+                <div class="footer-tag">
+                  <svg class="spark" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 1.4c.95 6.25 4.35 9.65 10.6 10.6-6.25.95-9.65 4.35-10.6 10.6C11.05 16.35 7.65 12.95 1.4 12 7.65 11.05 11.05 7.65 12 1.4Z" fill="currentColor" />
+                  </svg>
+                  <span>Ideas. Products. <span class="accent">Real impact.</span></span>
+                </div>
+                <div class="footer-contact" id="contact-line"></div>
+              </div>
+            </div>
+          </footer>
+        </article>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        "use strict";
+
+        /* ------------------------------------------------------------------
+           Public contact configuration.
+           Only verified details belong here. The current live deployment is
+           pre-filled; add an email or phone only once a public company
+           address/number is confirmed, then re-export the PDFs.
+           ------------------------------------------------------------------ */
+        var CONTACT_CONFIG = {
+          website: "bagatata.vercel.app",
+          email: "",
+          phone: "",
+        };
+
+        var KEYS = {
+          theme: "bagatata-letterhead-theme",
+          mode: "bagatata-letterhead-mode",
+          body: "bagatata-letterhead-body-v1",
+        };
+
+        var root = document.documentElement;
+        var sheet = document.getElementById("sheet");
+        var fitWrap = document.getElementById("sheet-fit");
+        var letter = document.getElementById("letter");
+        var sampleMarkup = letter.innerHTML;
+
+        function read(key) {
+          try {
+            return window.localStorage.getItem(key);
+          } catch (error) {
+            return null;
+          }
+        }
+        function write(key, value) {
+          try {
+            window.localStorage.setItem(key, value);
+          } catch (error) {
+            /* storage unavailable — editing still works for this session */
+          }
+        }
+        function remove(key) {
+          try {
+            window.localStorage.removeItem(key);
+          } catch (error) {
+            /* no-op */
+          }
+        }
+
+        /* Contact line in the footer */
+        var contactLine = document.getElementById("contact-line");
+        var contactParts = [
+          CONTACT_CONFIG.email,
+          CONTACT_CONFIG.phone,
+          CONTACT_CONFIG.website,
+        ].filter(Boolean);
+        contactLine.textContent = contactParts.join("  ·  ");
+
+        /* Theme + mode */
+        function applyTheme(theme, persist) {
+          root.dataset.theme = theme === "ivory" ? "ivory" : "dark";
+          document
+            .querySelectorAll("[data-set-theme]")
+            .forEach(function (button) {
+              button.setAttribute(
+                "aria-pressed",
+                String(button.dataset.setTheme === root.dataset.theme),
+              );
+            });
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute(
+              "content",
+              root.dataset.theme === "ivory" ? "#f3ecdd" : "#0c0c0b",
+            );
+          }
+          if (persist) write(KEYS.theme, root.dataset.theme);
+        }
+        function applyMode(mode, persist) {
+          root.dataset.mode = mode === "blank" ? "blank" : "sample";
+          document
+            .querySelectorAll("[data-set-mode]")
+            .forEach(function (button) {
+              button.setAttribute(
+                "aria-pressed",
+                String(button.dataset.setMode === root.dataset.mode),
+              );
+            });
+          if (persist) write(KEYS.mode, root.dataset.mode);
+          checkOverflow();
+        }
+
+        /* Keep the one-page letter honest on screen */
+        function checkOverflow() {
+          var overflowing =
+            root.dataset.mode !== "blank" &&
+            letter.scrollHeight > letter.clientHeight + 2;
+          root.dataset.overflow = overflowing ? "true" : "false";
+        }
+
+        /* Fit the A4 sheet to small screens (screen only; print resets) */
+        function fit() {
+          var naturalWidth = sheet.offsetWidth || 793.7;
+          var naturalHeight = sheet.offsetHeight || 1122.5;
+          var gutter = window.innerWidth < 640 ? 24 : 64;
+          var scale = Math.min(1, (window.innerWidth - gutter) / naturalWidth);
+          if (scale < 0.999) {
+            sheet.style.transform = "scale(" + scale + ")";
+            fitWrap.style.width = naturalWidth * scale + "px";
+            fitWrap.style.height = naturalHeight * scale + "px";
+          } else {
+            sheet.style.transform = "";
+            fitWrap.style.width = "";
+            fitWrap.style.height = "";
+          }
+        }
+
+        /* Select bracketed placeholders on click for instant replacement */
+        letter.addEventListener("click", function () {
+          var selection = window.getSelection();
+          if (!selection || !selection.rangeCount || !selection.isCollapsed) {
+            return;
+          }
+          var node = selection.anchorNode;
+          var element = node
+            ? node.nodeType === 3
+              ? node.parentElement
+              : node
+            : null;
+          var placeholder = element && element.closest("[data-ph]");
+          if (
+            placeholder &&
+            placeholder.textContent.trim() === placeholder.dataset.ph
+          ) {
+            var range = document.createRange();
+            range.selectNodeContents(placeholder);
+            selection.removeAllRanges();
+            selection.addRange(range);
+          }
+        });
+
+        /* Autosave the edited letter in this browser only */
+        letter.addEventListener("input", function () {
+          write(KEYS.body, letter.innerHTML);
+          checkOverflow();
+        });
+
+        /* Toolbar actions */
+        document.addEventListener("click", function (event) {
+          var target = event.target.closest("button");
+          if (!target) return;
+          if (target.dataset.setTheme) {
+            applyTheme(target.dataset.setTheme, true);
+          } else if (target.dataset.setMode) {
+            applyMode(target.dataset.setMode, true);
+          } else if (target.dataset.action === "print") {
+            checkOverflow();
+            window.print();
+          } else if (target.dataset.action === "reset") {
+            letter.innerHTML = sampleMarkup;
+            remove(KEYS.body);
+            applyMode("sample", true);
+            checkOverflow();
+          }
+        });
+
+        /* Restore saved state */
+        var savedTheme = read(KEYS.theme);
+        if (savedTheme) applyTheme(savedTheme, false);
+        var savedMode = read(KEYS.mode);
+        if (savedMode) applyMode(savedMode, false);
+        var savedBody = read(KEYS.body);
+        if (savedBody) letter.innerHTML = savedBody;
+
+        window.addEventListener("resize", fit);
+        window.addEventListener("beforeprint", checkOverflow);
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(function () {
+            fit();
+            checkOverflow();
+          });
+        }
+        fit();
+        checkOverflow();
+      })();
+    </script>
+  </body>
+</html>

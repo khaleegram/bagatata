@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { requireAdmin } from "@/lib/admin-auth";
 import { dbIsConfigured } from "@/lib/db";
 import { listPackClaims } from "@/lib/topics";
@@ -35,16 +34,10 @@ export default async function TopicClaimsPage() {
     <>
       <div className="adm-head">
         <div>
-          <span className="adm-eyebrow">Bagatata admin</span>
+          <span className="adm-eyebrow">Enquiries</span>
           <h1>Topic claims</h1>
         </div>
       </div>
-      <nav className="adm-tabs" aria-label="Admin sections">
-        <Link href="/admin">Project enquiries</Link>
-        <Link href="/admin/topics" aria-current="page">
-          Topic claims
-        </Link>
-      </nav>
       <p className="adm-notice">
         {claimed.length} of {packs.length} packs claimed. Each claim is a warm
         lead: message them on WhatsApp.
